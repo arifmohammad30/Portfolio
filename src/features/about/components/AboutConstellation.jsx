@@ -14,8 +14,6 @@ const AboutConstellation = ({
   onClickNode
 }) => {
   const stageRef = useRef(null);
-  const mobileTrackRef = useRef(null);
-  const cardRefs = useRef([]);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [mobileActiveId, setMobileActiveId] = useState('software');
 
@@ -26,54 +24,6 @@ const AboutConstellation = ({
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
-
-  // Center Software Engineering (index 1) on initial mobile mount so side cards peek naturally
-  useEffect(() => {
-    const track = mobileTrackRef.current;
-    const defaultCard = cardRefs.current[1];
-    if (!track || !defaultCard) return;
-
-    const centerCard = () => {
-      const targetLeft =
-        defaultCard.offsetLeft - (track.clientWidth - defaultCard.clientWidth) / 2;
-      track.scrollLeft = Math.max(0, targetLeft);
-    };
-
-    const raf = requestAnimationFrame(centerCard);
-    return () => cancelAnimationFrame(raf);
-  }, []);
-
-  const handleMobileTabClick = (capId, idx) => {
-    setMobileActiveId(capId);
-    onClickNode(capId);
-    const track = mobileTrackRef.current;
-    const card = cardRefs.current[idx];
-    if (!track || !card) return;
-    const targetLeft = card.offsetLeft - (track.clientWidth - card.clientWidth) / 2;
-    track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-  };
-
-  const handleMobileTrackScroll = () => {
-    const track = mobileTrackRef.current;
-    if (!track) return;
-    const trackCenter = track.scrollLeft + track.clientWidth / 2;
-    let closestId = mobileActiveId;
-    let minDist = Infinity;
-
-    cardRefs.current.forEach((card, idx) => {
-      if (!card) return;
-      const cardCenter = card.offsetLeft + card.clientWidth / 2;
-      const dist = Math.abs(cardCenter - trackCenter);
-      if (dist < minDist) {
-        minDist = dist;
-        closestId = aboutData.capabilities[idx]?.id || closestId;
-      }
-    });
-
-    if (closestId !== mobileActiveId) {
-      setMobileActiveId(closestId);
-    }
-  };
 
   const handleMouseMove = (e) => {
     if (!stageRef.current) return;
@@ -201,6 +151,10 @@ const AboutConstellation = ({
   });
 
   const isCompletelyFront = minAbsAngle < 5;
+  const mobileCap =
+    aboutData.capabilities.find((c) => c.id === mobileActiveId) ||
+    aboutData.capabilities[1] ||
+    aboutData.capabilities[0];
 
   return (
     <div className="about-constellation-col">
@@ -288,19 +242,19 @@ const AboutConstellation = ({
         </div>
       </div>
 
-      {/* Mobile Swipeable Snap Carousel */}
-      <div className="mobile-world-carousel">
-        <div className="mobile-world-tabs" role="tablist" aria-label="Technical disciplines">
-          {aboutData.capabilities.map((cap, idx) => {
-            const isActive = cap.id === mobileActiveId;
+      {/* Mobile Clean Segmented Control + Single Crisp Card */}
+      <div className="mobile-world-panel">
+        <div className="mobile-world-segmented" role="tablist" aria-label="Technical disciplines">
+          {aboutData.capabilities.map((cap) => {
+            const isActive = cap.id === mobileCap.id;
             return (
               <button
                 key={cap.id}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => handleMobileTabClick(cap.id, idx)}
-                className={`mobile-world-tab ${isActive ? 'active' : ''}`}
+                onClick={() => setMobileActiveId(cap.id)}
+                className={`mobile-world-seg-btn ${isActive ? 'active' : ''}`}
                 style={{ '--tab-accent': cap.color }}
               >
                 {shortTabNames[cap.id] || cap.title}
@@ -309,53 +263,35 @@ const AboutConstellation = ({
           })}
         </div>
 
-        <div
-          className="mobile-world-track"
-          ref={mobileTrackRef}
-          onScroll={handleMobileTrackScroll}
-        >
-          {aboutData.capabilities.map((cap, idx) => {
-            const isActive = cap.id === mobileActiveId;
-            return (
-              <article
-                key={cap.id}
-                ref={(el) => {
-                  cardRefs.current[idx] = el;
-                }}
-                className={`mobile-world-card ${isActive ? 'is-active' : ''}`}
-                style={{ '--card-theme': cap.color }}
-              >
-                <div className="mobile-world-card-top">
-                  <div className="card-icon-box" style={{ background: `${cap.color}14`, color: cap.color, marginBottom: 0 }}>
-                    {renderCapabilityIcon(cap.iconType)}
-                  </div>
-                  <div>
-                    <span className="mobile-world-num" style={{ color: cap.color }}>{cap.number}</span>
-                    <h4 className="mobile-world-title">{cap.title}</h4>
-                  </div>
-                </div>
+        <article className="mobile-world-single-card" style={{ '--card-theme': mobileCap.color }}>
+          <div className="mobile-world-card-top">
+            <div className="card-icon-box" style={{ background: `${mobileCap.color}14`, color: mobileCap.color, marginBottom: 0 }}>
+              {renderCapabilityIcon(mobileCap.iconType)}
+            </div>
+            <div>
+              <span className="mobile-world-num" style={{ color: mobileCap.color }}>{mobileCap.number}</span>
+              <h4 className="mobile-world-title">{mobileCap.title}</h4>
+            </div>
+          </div>
 
-                <p className="mobile-world-summary">{cap.summary}</p>
+          <p className="mobile-world-summary">{mobileCap.summary}</p>
 
-                <ul className="mobile-world-bullets">
-                  {cap.details.map((detail, dIdx) => (
-                    <li key={dIdx}>
-                      <span className="bullet-marker-dot" style={{ background: cap.color }}></span>
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
+          <ul className="mobile-world-bullets">
+            {mobileCap.details.map((detail, dIdx) => (
+              <li key={dIdx}>
+                <span className="bullet-marker-dot" style={{ background: mobileCap.color }}></span>
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
 
-                <div className="mobile-world-footer">
-                  {cap.relatedWork && <p className="mobile-world-related">{cap.relatedWork}</p>}
-                  <a href="#projects" onClick={handleScrollToPortfolio} className="floating-link" style={{ color: cap.color }}>
-                    View Related Projects &rarr;
-                  </a>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+          <div className="mobile-world-footer">
+            {mobileCap.relatedWork && <p className="mobile-world-related">{mobileCap.relatedWork}</p>}
+            <a href="#projects" onClick={handleScrollToPortfolio} className="floating-link" style={{ color: mobileCap.color }}>
+              View Related Projects &rarr;
+            </a>
+          </div>
+        </article>
       </div>
     </div>
   );
