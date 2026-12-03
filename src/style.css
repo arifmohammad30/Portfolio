@@ -472,17 +472,14 @@ h6,
   }
 
   .glass-nav {
-    padding: 0.72rem 20px;
-    background: rgba(247, 244, 237, 0.84);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+    padding: 0.9rem 20px;
+    background: transparent;
   }
 
   .nav-logo {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 700;
-    text-shadow: none;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5);
   }
 
   .nav-actions-mobile {
@@ -656,6 +653,11 @@ h6,
     width: 100%;
     color: #111111;
     text-shadow: 0 2px 14px rgba(255, 255, 255, 0.7);
+  }
+
+  .journey-sub {
+    font-size: clamp(1.2rem, 4.6vw, 1.85rem);
+    margin-top: 0.25rem;
   }
 
   .subtitle-roles {
@@ -874,6 +876,155 @@ h6,
   position: relative;
   width: 100%;
   justify-content: space-between;
+}
+
+.desktop-constellation-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.mobile-world-carousel {
+  display: none;
+}
+
+.mobile-world-tabs {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.mobile-world-tab {
+  flex: 1;
+  padding: 9px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #475569;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  text-align: center;
+}
+
+.mobile-world-tab.active {
+  background: #ffffff;
+  color: var(--tab-accent, #0f172a);
+  border-color: var(--tab-accent, #0f172a);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.mobile-world-track {
+  display: flex;
+  gap: 14px;
+  width: calc(100% + 36px);
+  margin-left: -18px;
+  padding: 4px 18px 10px 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.mobile-world-track::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-world-card {
+  flex: 0 0 84%;
+  scroll-snap-align: center;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.035);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mobile-world-card.is-active {
+  border-color: var(--card-theme, #10b981);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.07);
+}
+
+.mobile-world-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-world-num {
+  display: block;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.mobile-world-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+
+.mobile-world-summary {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #475569;
+  margin: 0;
+}
+
+.mobile-world-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mobile-world-bullets li {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+.mobile-world-bullets .bullet-marker-dot {
+  margin-top: 6px;
+}
+
+.mobile-world-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-world-related {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #64748b;
+  margin: 0;
 }
 
 .constellation-header {
@@ -1280,171 +1431,112 @@ h6,
 
 @media (max-width: 768px) {
   .about-section {
-    padding: 76px 16px 40px 16px;
+    padding: 68px 18px 44px 18px;
   }
 
   .about-wrapper {
-    gap: 20px;
-  }
-
-  .about-main-grid {
     gap: 24px;
   }
 
+  .about-main-grid {
+    gap: 28px;
+  }
+
   .about-header-col {
-    align-items: center;
-    text-align: center;
-    gap: 10px;
+    align-items: flex-start;
+    text-align: left;
+    gap: 12px;
   }
 
   .about-main-title {
-    font-size: 1.85rem;
+    font-size: 1.9rem;
     line-height: 1.12;
-    text-align: center;
+    text-align: left;
   }
 
   .title-dot {
-    font-size: 1.35rem;
+    font-size: 1.4rem;
     margin: 0 2px;
   }
 
-  .about-bio-text,
+  .about-bio-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+
   .about-philosophy {
-    font-size: 0.85rem;
-    line-height: 1.55;
-    text-align: center;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    text-align: left;
+    padding-left: 12px;
+    border-left: 2px solid #d97706;
   }
 
   .about-personal-attributes {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    grid-template-columns: 1fr;
+    gap: 10px;
     width: 100%;
     margin-top: 4px;
   }
 
   .attribute-card {
-    flex-direction: column;
+    flex-direction: row;
     align-items: flex-start;
     justify-content: flex-start;
-    gap: 6px;
-    min-height: 100px;
-    padding: 10px 9px;
-    border-radius: 12px;
+    gap: 12px;
+    min-height: auto;
+    padding: 13px 14px;
+    border-radius: 14px;
   }
 
   .attr-icon {
-    width: 26px;
-    height: 26px;
-    border-radius: 7px;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
     margin-bottom: 0;
   }
 
-  .attr-icon svg {
-    width: 13px;
-    height: 13px;
-  }
-
   .attr-info h4 {
-    font-size: 0.64rem;
-    margin-bottom: 2px;
-    line-height: 1.15;
+    font-size: 0.78rem;
+    margin-bottom: 3px;
   }
 
   .attr-info p {
-    font-size: 0.6rem;
-    line-height: 1.28;
+    font-size: 0.79rem;
+    line-height: 1.45;
   }
 
   .constellation-header {
-    text-align: center;
+    text-align: left;
     margin-bottom: 12px;
   }
 
   .constellation-header h3 {
-    font-size: 1.02rem;
+    font-size: 1.05rem;
     letter-spacing: 1.5px;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
 
   .constellation-header p {
-    font-size: 0.8rem;
+    font-size: 0.84rem;
   }
 
-  .skills-3d-cards-stage {
-    --orbit-x: 112px;
-    --orbit-z: 68px;
-    --stage-perspective: 760px;
-    max-width: 100%;
-    height: 215px;
-    margin-top: 0;
+  .desktop-constellation-view {
+    display: none;
   }
 
-  .orbit-track-ring {
-    max-width: 340px;
-    height: 155px;
-    bottom: -14px;
-    left: 50%;
-    transform: rotateX(72deg) translate3d(-50%, 0, -55px);
-  }
-
-  .revolving-3d-card {
-    width: 168px;
-    height: 202px;
-    padding: 11px 10px;
-    border-radius: 14px;
-  }
-
-  .card-icon-box {
-    width: 28px;
-    height: 28px;
-    margin-bottom: 5px;
-    border-radius: 8px;
-  }
-
-  .card-icon-box svg {
-    width: 15px;
-    height: 15px;
-  }
-
-  .card-title-text {
-    font-size: 0.7rem;
-    line-height: 1.15;
-    margin-bottom: 5px;
-  }
-
-  .card-bullet-points {
-    gap: 3px;
-  }
-
-  .card-bullet-points li {
-    font-size: 0.57rem;
-    gap: 4px;
-    line-height: 1.2;
-  }
-
-  .bullet-marker-dot {
-    width: 3px;
-    height: 3px;
-    margin-top: 3.5px;
-  }
-
-  .active-detail-card-panel {
-    max-width: 340px;
+  .mobile-world-carousel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     width: 100%;
-    padding: 12px 14px;
-    margin: 14px auto 0 auto;
-  }
-
-  .active-detail-card-panel.hidden-front {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
   }
 
   .about-metrics-bar {
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    padding: 12px 14px;
+    gap: 14px 12px;
+    padding: 14px 16px;
     border-radius: 16px;
   }
 
@@ -1453,64 +1545,26 @@ h6,
   }
 
   .metric-icon-badge {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: 10px;
   }
 
   .metric-icon-badge svg {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
   }
 
   .metric-value {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
   }
 
   .metric-label {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
   }
 }
 
-@media (max-width: 480px) {
-  .about-personal-attributes {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
-
-  .attribute-card {
-    flex-direction: row;
-    align-items: flex-start;
-    min-height: auto;
-    padding: 11px 12px;
-    gap: 10px;
-  }
-
-  .attr-info h4 {
-    font-size: 0.75rem;
-    margin-bottom: 2px;
-  }
-
-  .attr-info p {
-    font-size: 0.74rem;
-    line-height: 1.38;
-  }
-}
-
-@media (max-width: 400px) {
-  .skills-3d-cards-stage {
-    --orbit-x: 98px;
-    --orbit-z: 60px;
-    --stage-perspective: 700px;
-    height: 205px;
-  }
-
-  .revolving-3d-card {
-    width: 158px;
-    height: 194px;
-    padding: 10px 9px;
-  }
-
+@media (max-width: 360px) {
   .about-metrics-bar {
     grid-template-columns: 1fr;
     gap: 10px;

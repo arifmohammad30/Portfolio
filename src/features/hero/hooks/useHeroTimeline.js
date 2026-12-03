@@ -28,10 +28,7 @@ export const useHeroTimeline = (containerRef, canvasRef) => {
       panY: 0
     };
 
-    const isCompactViewport = () => window.innerWidth <= 991;
-    const preloadCount = isCompactViewport() ? Math.min(1, frameCount1) : frameCount1;
-
-    for (let i = 0; i < preloadCount; i++) {
+    for (let i = 0; i < frameCount1; i++) {
       const img = new Image();
       img.src = imageUrls1[i];
       images1.push(img);
@@ -68,10 +65,8 @@ export const useHeroTimeline = (containerRef, canvasRef) => {
           baseRenderHeight = canvas.height;
         }
 
-        const compact = isCompactViewport();
-        const scale = compact ? 1.14 : frames.cameraScale;
-        const renderWidth = baseRenderWidth * scale;
-        const renderHeight = baseRenderHeight * scale;
+        const renderWidth = baseRenderWidth * frames.cameraScale;
+        const renderHeight = baseRenderHeight * frames.cameraScale;
 
         let focalX = 0.5;
         let focalY = 0.5;
@@ -95,7 +90,7 @@ export const useHeroTimeline = (containerRef, canvasRef) => {
       const f1 = Math.round(frames.frame1);
 
       const getLoadedFrame = (imgArray, targetIndex) => {
-        for (let i = Math.min(targetIndex, imgArray.length - 1); i >= 0; i--) {
+        for (let i = targetIndex; i >= 0; i--) {
           if (imgArray[i] && imgArray[i].complete && imgArray[i].naturalWidth > 0) {
             return imgArray[i];
           }
@@ -119,86 +114,81 @@ export const useHeroTimeline = (containerRef, canvasRef) => {
     };
     window.addEventListener('resize', handleResize);
 
-    const mm = gsap.matchMedia();
-
-    mm.add('(min-width: 992px)', () => {
-      for (let i = images1.length; i < frameCount1; i++) {
-        const img = new Image();
-        img.src = imageUrls1[i];
-        images1.push(img);
-      }
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top top',
-          end: '+=2200',
-          scrub: 0.25,
-          pin: true,
-          invalidateOnRefresh: true
-        },
-        onUpdate: render
-      });
-
-      const S1_DURATION = 60;
-      const S1_START = 0;
-
-      gsap.set('#hero-content', { yPercent: -50, y: 0, scale: 1, opacity: 1, filter: 'none' });
-      gsap.set('#hero-title-main .c-word', { opacity: 1, rotationX: 0, y: 0, z: 0, filter: 'blur(0px)' });
-      gsap.set('#hero-title-journey', { opacity: 1, display: 'block', pointerEvents: 'none' });
-      gsap.set('#hero-title-journey .c-word', { opacity: 0, rotationX: -90, y: 35, z: -40, filter: 'blur(12px)', transformOrigin: '50% 50% -30px' });
-
-      tl.to(frames, { cameraScale: 1.30, panX: 0, panY: 0, ease: 'power1.inOut', duration: S1_DURATION }, S1_START);
-      tl.to(frames, { frame1: frameCount1 - 1, snap: 'frame1', ease: 'none', duration: S1_DURATION }, S1_START);
-
-      tl.to('.super-title, .subtitle-roles', {
-        opacity: 0,
-        y: -20,
-        filter: 'blur(8px)',
-        ease: 'power2.in',
-        duration: 15
-      }, S1_START + 8);
-
-      tl.to('#hero-title-main .c-word', {
-        opacity: 0,
-        rotationX: 90,
-        y: -30,
-        z: -40,
-        filter: 'blur(10px)',
-        stagger: 0.15,
-        ease: 'power2.inOut',
-        duration: 12
-      }, S1_START + 10);
-
-      tl.to('#hero-title-journey .c-word', {
-        opacity: 1,
-        rotationX: 0,
-        y: 0,
-        z: 0,
-        filter: 'blur(0px)',
-        stagger: 0.2,
-        ease: 'back.out(1.4)',
-        duration: 14
-      }, S1_START + 16);
-
-      tl.to('#hero-content', {
-        opacity: 0,
-        y: -60,
-        filter: 'blur(12px)',
-        ease: 'power2.in',
-        duration: 12
-      }, S1_START + 45);
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: 'top top',
+        end: () => (window.innerWidth <= 991 ? '+=1500' : '+=2200'),
+        scrub: 0.25,
+        pin: true,
+        invalidateOnRefresh: true
+      },
+      onUpdate: render
     });
 
-    mm.add('(max-width: 991px)', () => {
-      gsap.set('#hero-content', { clearProps: 'all' });
-      gsap.set('#hero-title-journey', { opacity: 0, display: 'none' });
-      gsap.set('#hero-title-main .c-word, .super-title, .subtitle-roles', { clearProps: 'all' });
-      render();
+    const S1_DURATION = 60;
+    const S1_START = 0;
+
+    const isCompact = window.innerWidth <= 991;
+    if (!isCompact) {
+      gsap.set('#hero-content', { yPercent: -50, y: 0, scale: 1 });
+    } else {
+      gsap.set('#hero-content', { yPercent: 0, y: 0, scale: 1 });
+    }
+
+    gsap.set('#hero-title-main .c-word', { opacity: 1, rotationX: 0, y: 0, z: 0, filter: 'blur(0px)' });
+    gsap.set('#hero-title-journey', { opacity: 1, pointerEvents: 'none' });
+    gsap.set('#hero-title-journey .c-word', {
+      opacity: 0,
+      rotationX: -90,
+      y: 35,
+      z: -40,
+      filter: 'blur(12px)',
+      transformOrigin: '50% 50% -30px'
     });
+
+    tl.to(frames, { cameraScale: 1.30, panX: 0, panY: 0, ease: 'power1.inOut', duration: S1_DURATION }, S1_START);
+    tl.to(frames, { frame1: frameCount1 - 1, snap: 'frame1', ease: 'none', duration: S1_DURATION }, S1_START);
+
+    tl.to('.super-title, .subtitle-roles', {
+      opacity: 0,
+      y: -20,
+      filter: 'blur(8px)',
+      ease: 'power2.in',
+      duration: 15
+    }, S1_START + 8);
+
+    tl.to('#hero-title-main .c-word', {
+      opacity: 0,
+      rotationX: 90,
+      y: -30,
+      z: -40,
+      filter: 'blur(10px)',
+      stagger: 0.15,
+      ease: 'power2.inOut',
+      duration: 12
+    }, S1_START + 10);
+
+    tl.to('#hero-title-journey .c-word', {
+      opacity: 1,
+      rotationX: 0,
+      y: 0,
+      z: 0,
+      filter: 'blur(0px)',
+      stagger: 0.2,
+      ease: 'back.out(1.4)',
+      duration: 14
+    }, S1_START + 16);
+
+    tl.to('#hero-content', {
+      opacity: 0,
+      y: -60,
+      filter: 'blur(12px)',
+      ease: 'power2.in',
+      duration: 12
+    }, S1_START + 45);
 
     return () => {
-      mm.revert();
       window.removeEventListener('resize', handleResize);
     };
   }, { scope: containerRef, dependencies: [] });

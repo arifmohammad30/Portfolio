@@ -48,7 +48,7 @@ export const useAboutAnimation = (
       });
     });
 
-    mm.add('(max-width: 1024px)', () => {
+    mm.add('(min-width: 769px) and (max-width: 1024px)', () => {
       const lastProgressRef = { current: 0 };
       gsap.timeline({
         scrollTrigger: {
