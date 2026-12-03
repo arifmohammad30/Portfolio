@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Unused raw frame backups (380+ MB, not used by build)
+src/assets/images1/
+src/assets/images2/
+src/assets/images3/
+src/assets/images4/
+src/assets/images43/
+src/assets/images44/
+src/assets/New folder/
