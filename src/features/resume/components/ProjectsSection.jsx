@@ -1,4 +1,6 @@
+import { useState, useEffect } from 'react';
 import { resumeData } from '../data/resumeData';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 
 const GithubIcon = () => (
   <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -6,7 +8,27 @@ const GithubIcon = () => (
   </svg>
 );
 
+const MOBILE_INITIAL_COUNT = 4;
+
 const ProjectsSection = () => {
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+  );
+  const [showAllMobile, setShowAllMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 768px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const visibleProjects =
+    isMobile && !showAllMobile
+      ? resumeData.projects.slice(0, MOBILE_INITIAL_COUNT)
+      : resumeData.projects;
+
   return (
     <section className="simple-section simple-surface-white" id="projects">
       <div className="simple-container">
@@ -23,7 +45,7 @@ const ProjectsSection = () => {
         </div>
 
         <div className="simple-projects-grid">
-          {resumeData.projects.map((project) => (
+          {visibleProjects.map((project) => (
             <article key={project.id} className="simple-card simple-project-card">
               <div className="simple-project-thumb">
                 <img
@@ -68,6 +90,23 @@ const ProjectsSection = () => {
             </article>
           ))}
         </div>
+
+        {isMobile && resumeData.projects.length > MOBILE_INITIAL_COUNT && (
+          <div className="mobile-projects-toggle">
+            <button
+              type="button"
+              className="mobile-show-all-btn"
+              onClick={() => setShowAllMobile((prev) => !prev)}
+            >
+              <span>
+                {showAllMobile
+                  ? 'Show Fewer Projects'
+                  : `View All Projects (${resumeData.projects.length})`}
+              </span>
+              {showAllMobile ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

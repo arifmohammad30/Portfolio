@@ -2,7 +2,14 @@ import { useState, useRef, useEffect } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { aboutData } from '../api/aboutData';
 
+const shortTabNames = {
+  ai: 'AI / ML',
+  software: 'Software',
+  quantum: 'Quantum'
+};
+
 const AboutConstellation = ({
+  activeCapabilityId = 'software',
   clickedCapabilityId = null,
   scrollProgress = 0,
   onClickNode
@@ -72,9 +79,8 @@ const AboutConstellation = ({
   };
 
   const totalCards = aboutData.capabilities.length;
-  const angleStep = 360 / totalCards; // 120deg for 3 cards
+  const angleStep = 360 / totalCards;
 
-  // Stepped scroll progression across 3 cards (2 transitions), starting on Software Engineering (index 1 -> 120deg)
   const getSteppedProgress = (p) => {
     const clampedP = Math.min(0.999, Math.max(0, p));
     const transitions = Math.max(1, totalCards - 1);
@@ -94,7 +100,6 @@ const AboutConstellation = ({
   const steppedP = getSteppedProgress(scrollProgress);
   const scrollRotation = 120 + steppedP * (angleStep * (totalCards - 1));
 
-  // If user clicked a card, rotate smoothly to bring that card to the front
   let currentRotation = scrollRotation;
   if (clickedCapabilityId) {
     const clickedIdx = aboutData.capabilities.findIndex((c) => c.id === clickedCapabilityId);
@@ -125,19 +130,10 @@ const AboutConstellation = ({
     const sinRad = Math.sin(rad);
     const cosRad = Math.cos(rad);
 
-    // Scale: 0.96 at front, 0.78 at side, 0.60 at back (exact original curve)
     const scale = 0.60 + (cosRad + 1) * 0.18;
-
-    // Opacity: 1.0 at front, 0.675 at side, 0.35 at back (exact original curve)
     const opacity = 0.35 + (cosRad + 1) * 0.325;
-
-    // Blur: 0px at front, max 1.5px at back
     const blurPx = Math.max(0, (1 - cosRad) * 0.75);
-
-    // 3D Orbital Y Rotation: relAngle * 0.38
     const rotateY = relAngle * 0.38;
-
-    // Z Index based on depth
     const zIndex = Math.round((cosRad + 1) * 100);
     const isFront = absAngle < 20;
 
@@ -155,6 +151,10 @@ const AboutConstellation = ({
   });
 
   const isCompletelyFront = minAbsAngle < 5;
+  const mobileCap =
+    aboutData.capabilities.find((c) => c.id === (clickedCapabilityId || activeCapabilityId)) ||
+    aboutData.capabilities[1] ||
+    aboutData.capabilities[0];
 
   return (
     <div className="about-constellation-col">
@@ -163,80 +163,132 @@ const AboutConstellation = ({
         <p>The disciplines I build, research and explore.</p>
       </div>
 
-      <div
-        className="skills-3d-cards-stage"
-        ref={stageRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          transform: `perspective(var(--stage-perspective, 1200px)) rotateX(${5 - mousePos.y * 0.12}deg) rotateY(${mousePos.x * 0.12}deg)`
-        }}
-      >
-        <div className="cards-3d-track">
-          <div className="orbit-track-ring">
-            <svg viewBox="0 0 680 220" className="orbit-svg-ellipse">
-              <ellipse cx="340" cy="110" rx="320" ry="95" fill="none" stroke="rgba(0, 0, 0, 0.16)" strokeWidth="1.5" strokeDasharray="5 5" />
-            </svg>
-            <div className="orbit-node node-left" style={{ background: '#10b981' }}></div>
-            <div className="orbit-node node-front active-arrow-node" style={{ color: activeCap.color }}>
-              ▲
-            </div>
-            <div className="orbit-node node-right" style={{ background: '#f43f5e' }}></div>
-          </div>
-
-          {cardTransforms.map(({ cap, sinRad, cosRad, scale, opacity, blurPx, rotateY, zIndex, isFront }) => (
-            <div
-              key={cap.id}
-              className={`revolving-3d-card ${isFront ? 'active-front' : 'perspective-side'}`}
-              onClick={() => onClickNode(cap.id)}
-              style={{
-                transform: `translate3d(calc(var(--orbit-x, 225px) * ${sinRad}), 0px, calc(var(--orbit-z, 115px) * ${cosRad})) rotateY(${rotateY}deg) scale(${scale})`,
-                opacity,
-                filter: `blur(${blurPx}px)`,
-                zIndex,
-                '--card-theme': cap.color
-              }}
-            >
-              <div className="revolving-card-inner">
-                <div className="card-icon-box" style={{ background: `${cap.color}12`, color: cap.color }}>
-                  {renderCapabilityIcon(cap.iconType)}
-                </div>
-
-                <h4 className="card-title-text" style={{ color: cap.color }}>
-                  {cap.title}
-                </h4>
-
-                <ul className="card-bullet-points">
-                  {cap.details.map((detail, idx) => (
-                    <li key={idx}>
-                      <span className="bullet-marker-dot" style={{ background: cap.color }}></span>
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
+      {/* Desktop & Tablet 3D Orbit View */}
+      <div className="desktop-constellation-view">
+        <div
+          className="skills-3d-cards-stage"
+          ref={stageRef}
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          style={{
+            transform: `perspective(var(--stage-perspective, 1200px)) rotateX(${5 - mousePos.y * 0.12}deg) rotateY(${mousePos.x * 0.12}deg)`
+          }}
+        >
+          <div className="cards-3d-track">
+            <div className="orbit-track-ring">
+              <svg viewBox="0 0 680 220" className="orbit-svg-ellipse">
+                <ellipse cx="340" cy="110" rx="320" ry="95" fill="none" stroke="rgba(0, 0, 0, 0.16)" strokeWidth="1.5" strokeDasharray="5 5" />
+              </svg>
+              <div className="orbit-node node-left" style={{ background: '#10b981' }}></div>
+              <div className="orbit-node node-front active-arrow-node" style={{ color: activeCap.color }}>
+                ▲
               </div>
+              <div className="orbit-node node-right" style={{ background: '#f43f5e' }}></div>
             </div>
-          ))}
+
+            {cardTransforms.map(({ cap, sinRad, cosRad, scale, opacity, blurPx, rotateY, zIndex, isFront }) => (
+              <div
+                key={cap.id}
+                className={`revolving-3d-card ${isFront ? 'active-front' : 'perspective-side'}`}
+                onClick={() => onClickNode(cap.id)}
+                style={{
+                  transform: `translate3d(calc(var(--orbit-x, 225px) * ${sinRad}), 0px, calc(var(--orbit-z, 115px) * ${cosRad})) rotateY(${rotateY}deg) scale(${scale})`,
+                  opacity,
+                  filter: `blur(${blurPx}px)`,
+                  zIndex,
+                  '--card-theme': cap.color
+                }}
+              >
+                <div className="revolving-card-inner">
+                  <div className="card-icon-box" style={{ background: `${cap.color}12`, color: cap.color }}>
+                    {renderCapabilityIcon(cap.iconType)}
+                  </div>
+
+                  <h4 className="card-title-text" style={{ color: cap.color }}>
+                    {cap.title}
+                  </h4>
+
+                  <ul className="card-bullet-points">
+                    {cap.details.map((detail, idx) => (
+                      <li key={idx}>
+                        <span className="bullet-marker-dot" style={{ background: cap.color }}></span>
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div
+          className={`active-detail-card-panel ${isCompletelyFront ? 'visible-front' : 'hidden-front'}`}
+          style={{ '--active-accent': activeCap.color }}
+        >
+          <div className="floating-detail-header">
+            <span className="floating-num" style={{ color: activeCap.color }}>{activeCap.number}</span>
+            <h4 className="floating-title" style={{ color: activeCap.color }}>{activeCap.title}</h4>
+          </div>
+          <p className="floating-desc">
+            {activeCap.summary}
+          </p>
+          {activeCap.relatedWork && (
+            <p className="floating-related">{activeCap.relatedWork}</p>
+          )}
+          <a href="#projects" onClick={handleScrollToPortfolio} className="floating-link" style={{ color: activeCap.color }}>
+            View Related Projects &rarr;
+          </a>
         </div>
       </div>
 
-      <div
-        className={`active-detail-card-panel ${isCompletelyFront ? 'visible-front' : 'hidden-front'}`}
-        style={{ '--active-accent': activeCap.color }}
-      >
-        <div className="floating-detail-header">
-          <span className="floating-num" style={{ color: activeCap.color }}>{activeCap.number}</span>
-          <h4 className="floating-title" style={{ color: activeCap.color }}>{activeCap.title}</h4>
+      {/* Clean Minimal Mobile Switcher & Card View */}
+      <div className="mobile-constellation-view">
+        <div className="mobile-domain-tabs" role="tablist" aria-label="Technical disciplines">
+          {aboutData.capabilities.map((cap) => {
+            const isActive = cap.id === mobileCap.id;
+            return (
+              <button
+                key={cap.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => onClickNode(cap.id)}
+                className={`mobile-domain-tab ${isActive ? 'active' : ''}`}
+                style={{ '--tab-color': cap.color }}
+              >
+                {shortTabNames[cap.id] || cap.title}
+              </button>
+            );
+          })}
         </div>
-        <p className="floating-desc">
-          {activeCap.summary}
-        </p>
-        {activeCap.relatedWork && (
-          <p className="floating-related">{activeCap.relatedWork}</p>
-        )}
-        <a href="#projects" onClick={handleScrollToPortfolio} className="floating-link" style={{ color: activeCap.color }}>
-          View Related Projects &rarr;
-        </a>
+
+        <div className="mobile-domain-card" style={{ '--domain-color': mobileCap.color }}>
+          <div className="mobile-domain-card-head">
+            <div className="card-icon-box" style={{ background: `${mobileCap.color}14`, color: mobileCap.color, marginBottom: 0 }}>
+              {renderCapabilityIcon(mobileCap.iconType)}
+            </div>
+            <div>
+              <span className="mobile-domain-num" style={{ color: mobileCap.color }}>{mobileCap.number}</span>
+              <h4 className="mobile-domain-title">{mobileCap.title}</h4>
+            </div>
+          </div>
+
+          <p className="mobile-domain-summary">{mobileCap.summary}</p>
+
+          <ul className="mobile-domain-bullets">
+            {mobileCap.details.map((detail, idx) => (
+              <li key={idx}>
+                <span className="bullet-marker-dot" style={{ background: mobileCap.color }}></span>
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a href="#projects" onClick={handleScrollToPortfolio} className="floating-link" style={{ color: mobileCap.color }}>
+            View Related Projects &rarr;
+          </a>
+        </div>
       </div>
     </div>
   );

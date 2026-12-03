@@ -454,7 +454,11 @@ h6,
   }
 
   .glass-nav {
-    padding: 0.85rem 5%;
+    padding: 0.78rem 5%;
+    background: rgba(247, 244, 237, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
   }
 
   .nav-logo {
@@ -680,6 +684,25 @@ h6,
   }
 }
 
+@media (max-width: 768px) {
+  .canvas-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(222, 219, 213, 0.78) 0%,
+      rgba(222, 219, 213, 0.56) 52%,
+      rgba(222, 219, 213, 0.35) 100%
+    );
+    pointer-events: none;
+  }
+
+  .hero-section .content {
+    padding: 84px 20px 22px 20px;
+  }
+}
+
 /* ==========================================================================
    ABOUT SECTION
    ========================================================================== */
@@ -865,6 +888,114 @@ h6,
   position: relative;
   width: 100%;
   justify-content: space-between;
+}
+
+.desktop-constellation-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.mobile-constellation-view {
+  display: none;
+}
+
+.mobile-domain-tabs {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.mobile-domain-tab {
+  flex: 1;
+  padding: 9px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #475569;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.mobile-domain-tab.active {
+  background: #ffffff;
+  color: var(--tab-color, #0f172a);
+  border-color: var(--tab-color, #0f172a);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.mobile-domain-card {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-top: 2.5px solid var(--domain-color, #10b981);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+.mobile-domain-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-domain-num {
+  display: block;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.mobile-domain-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.mobile-domain-summary {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #475569;
+  margin: 0;
+}
+
+.mobile-domain-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mobile-domain-bullets li {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+.mobile-domain-bullets .bullet-marker-dot {
+  margin-top: 6px;
 }
 
 .constellation-header {
@@ -1269,14 +1400,29 @@ h6,
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .about-section {
-    padding: 76px 18px 42px 18px;
+    padding: 72px 18px 44px 18px;
+  }
+
+  .about-wrapper {
+    gap: 20px;
+  }
+
+  .about-main-grid {
+    gap: 24px;
+  }
+
+  .about-header-col {
+    align-items: flex-start;
+    text-align: left;
+    gap: 10px;
   }
 
   .about-main-title {
-    font-size: 1.9rem;
+    font-size: 1.88rem;
     line-height: 1.12;
+    text-align: left;
   }
 
   .title-dot {
@@ -1284,15 +1430,18 @@ h6,
     margin: 0 2px;
   }
 
-  .about-bio-text {
-    font-size: 0.88rem;
-    line-height: 1.58;
+  .about-bio-text,
+  .about-philosophy {
+    font-size: 0.87rem;
+    line-height: 1.56;
+    text-align: left;
   }
 
   .about-personal-attributes {
     grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
     width: 100%;
+    margin-top: 4px;
   }
 
   .attribute-card {
@@ -1301,98 +1450,57 @@ h6,
     justify-content: flex-start;
     gap: 12px;
     min-height: auto;
-    padding: 14px;
+    padding: 12px 14px;
     border-radius: 14px;
   }
 
   .attr-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
     margin-bottom: 0;
   }
 
   .attr-info h4 {
-    font-size: 0.8rem;
-    margin-bottom: 3px;
+    font-size: 0.78rem;
+    margin-bottom: 2px;
   }
 
   .attr-info p {
     font-size: 0.78rem;
-    line-height: 1.45;
+    line-height: 1.42;
   }
 
   .constellation-header {
-    margin-bottom: 14px;
+    text-align: left;
+    margin-bottom: 12px;
   }
 
   .constellation-header h3 {
-    font-size: 1.05rem;
+    font-size: 1rem;
     letter-spacing: 1.5px;
+    margin-bottom: 3px;
   }
 
   .constellation-header p {
     font-size: 0.82rem;
   }
 
-  .skills-3d-cards-stage {
-    --orbit-x: 126px;
-    --orbit-z: 74px;
-    --stage-perspective: 760px;
-    max-width: 100%;
-    height: 235px;
-    margin-top: 0;
+  .desktop-constellation-view {
+    display: none;
   }
 
-  .revolving-3d-card {
-    width: 186px;
-    height: 216px;
-    padding: 12px;
-    border-radius: 14px;
-  }
-
-  .card-icon-box {
-    width: 30px;
-    height: 30px;
-    margin-bottom: 5px;
-    border-radius: 9px;
-  }
-
-  .card-title-text {
-    font-size: 0.76rem;
-    margin-bottom: 5px;
-  }
-
-  .card-bullet-points {
-    gap: 4px;
-  }
-
-  .card-bullet-points li {
-    font-size: 0.62rem;
-    gap: 4px;
-    line-height: 1.22;
-  }
-
-  .bullet-marker-dot {
-    width: 3px;
-    height: 3px;
-    margin-top: 4px;
-  }
-
-  .orbit-track-ring {
-    max-width: 360px;
-    height: 165px;
-    bottom: -14px;
-  }
-
-  .active-detail-card-panel {
-    max-width: 340px;
+  .mobile-constellation-view {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
     width: 100%;
-    padding: 12px 14px;
-    margin-top: 12px;
   }
 
   .about-metrics-bar {
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px 14px;
-    padding: 14px 16px;
+    gap: 12px;
+    padding: 12px 14px;
     border-radius: 16px;
   }
 
@@ -1412,7 +1520,7 @@ h6,
   }
 
   .metric-value {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
   }
 
   .metric-label {
@@ -1421,19 +1529,6 @@ h6,
 }
 
 @media (max-width: 400px) {
-  .skills-3d-cards-stage {
-    --orbit-x: 108px;
-    --orbit-z: 66px;
-    --stage-perspective: 700px;
-    height: 222px;
-  }
-
-  .revolving-3d-card {
-    width: 172px;
-    height: 206px;
-    padding: 10px;
-  }
-
   .about-metrics-bar {
     grid-template-columns: 1fr;
     gap: 10px;
@@ -1918,32 +2013,121 @@ h6,
   }
 }
 
+.mobile-projects-toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.mobile-show-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: #f7f4ed;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 @media (max-width: 768px) {
   .simple-section {
-    padding: 60px 20px;
+    padding: 52px 18px;
+    scroll-margin-top: 62px;
   }
 
   .simple-section-header {
-    margin-bottom: 26px;
+    margin-bottom: 22px;
+  }
+
+  .simple-section-title {
+    font-size: 1.75rem;
+  }
+
+  .simple-section-subtitle {
+    font-size: 0.88rem;
   }
 
   .simple-card {
-    padding: 20px;
+    padding: 16px 18px;
+    border-radius: 16px;
   }
 
   .simple-projects-grid,
   .simple-skills-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .simple-project-content {
+    padding: 16px 18px 18px 18px;
+    gap: 10px;
+  }
+
+  .simple-card-title {
+    font-size: 1.1rem;
+  }
+
+  .simple-card-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .simple-project-desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .simple-chip {
+    padding: 4px 10px;
+    font-size: 0.74rem;
+  }
+
+  .simple-edu-col {
+    gap: 12px;
+  }
+
+  .simple-certs-header {
+    margin-bottom: 10px;
+  }
+
+  .simple-certs-list {
+    gap: 0;
+  }
+
+  .simple-cert-item {
+    padding: 10px 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+  }
+
+  .simple-cert-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
   }
 
   .contact-minimal-box {
-    padding: 28px 22px;
+    padding: 24px 20px;
     border-radius: 18px;
+    gap: 14px;
+  }
+
+  .contact-minimal-title {
+    font-size: 1.65rem;
   }
 
   .simple-footer-bottom {
+    margin-top: 24px;
+    padding-top: 16px;
     flex-direction: column;
     align-items: flex-start;
+    gap: 4px;
   }
 }
 
