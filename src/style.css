@@ -1314,8 +1314,9 @@ h6,
 @media (max-width: 1024px) {
   .about-section {
     height: auto;
-    min-height: 100vh;
-    padding: 88px 5vw 48px 5vw;
+    min-height: auto;
+    align-items: flex-start;
+    padding: 72px 5vw 48px 5vw;
     overflow: visible;
   }
 
@@ -1396,15 +1397,16 @@ h6,
 
 @media (max-width: 768px) {
   .about-section {
-    padding: 68px 18px 44px 18px;
+    padding: 34px 18px 40px 18px;
+    scroll-margin-top: 56px;
   }
 
   .about-wrapper {
-    gap: 24px;
+    gap: 20px;
   }
 
   .about-main-grid {
-    gap: 28px;
+    gap: 22px;
   }
 
   .about-header-col {
@@ -1471,23 +1473,29 @@ h6,
   .about-metrics-bar {
     grid-template-columns: repeat(2, 1fr);
     gap: 14px 12px;
-    padding: 14px 16px;
-    border-radius: 16px;
+    padding: 18px 0 0 0;
+    background: transparent;
+    border: none;
+    border-top: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .metric-item {
-    gap: 10px;
+    gap: 8px;
+    align-items: flex-start;
   }
 
   .metric-icon-badge {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    margin-top: 1px;
   }
 
   .metric-icon-badge svg {
-    width: 17px;
-    height: 17px;
+    width: 14px;
+    height: 14px;
   }
 
   .metric-value {
