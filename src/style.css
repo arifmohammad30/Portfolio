@@ -1439,57 +1439,7 @@ h6,
   }
 
   .about-personal-attributes {
-    grid-template-columns: 1fr;
-    gap: 0;
-    width: 100%;
-    margin-top: 6px;
-    background: #ffffff;
-    border: 1px solid rgba(15, 23, 42, 0.07);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.025);
-  }
-
-  .attribute-card {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 12px;
-    min-height: auto;
-    padding: 13px 15px;
-    border-radius: 0;
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
-    box-shadow: none;
-  }
-
-  .attribute-card:last-child {
-    border-bottom: none;
-  }
-
-  .attribute-card:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
-  .attr-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    background: var(--card-bg, rgba(15, 23, 42, 0.05));
-    box-shadow: none;
-    margin-bottom: 0;
-  }
-
-  .attr-info h4 {
-    font-size: 0.76rem;
-    margin-bottom: 2px;
-  }
-
-  .attr-info p {
-    font-size: 0.78rem;
-    line-height: 1.45;
+    display: none;
   }
 
   .constellation-header {
