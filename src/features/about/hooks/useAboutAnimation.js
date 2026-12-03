@@ -48,12 +48,12 @@ export const useAboutAnimation = (
       });
     });
 
-    mm.add('(min-width: 769px) and (max-width: 1024px)', () => {
+    mm.add('(max-width: 1024px)', () => {
       const lastProgressRef = { current: 0 };
       gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: 'top 75%',
+          start: 'top 70%',
           end: 'bottom 25%',
           pin: false,
           invalidateOnRefresh: true,

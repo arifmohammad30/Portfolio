@@ -16,10 +16,6 @@ const AboutPage = () => {
   const effectiveActiveId = clickedId || scrollActiveId;
 
   const handleClickNode = (id) => {
-    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
-      setClickedId(id);
-      return;
-    }
     setClickedId((prev) => (prev === id ? null : id));
   };
 
