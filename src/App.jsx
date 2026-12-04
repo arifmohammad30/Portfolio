@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useState, useEffect, lazy, Suspense } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
@@ -12,11 +12,25 @@ import EducationSection from './features/resume/components/EducationSection';
 import ContactSection from './features/resume/components/ContactSection';
 import { useLenisScroll } from './global/hooks/useLenisScroll';
 
+const JourneyPage = lazy(() => import('./features/journey/pages/JourneyPage'));
+
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 function App() {
   const appRef = useRef(null);
+  const [isDesktop, setIsDesktop] = useState(
+    typeof window !== 'undefined' ? window.innerWidth >= 992 : true
+  );
+
   useLenisScroll();
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 992px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useGSAP(() => {
     const sections = gsap.utils.toArray('.simple-section');
@@ -68,6 +82,11 @@ function App() {
       <Navbar />
       <HeroPage />
       <AboutPage />
+      {isDesktop && (
+        <Suspense fallback={null}>
+          <JourneyPage />
+        </Suspense>
+      )}
       <ProjectsSection />
       <SkillsSection />
       <EducationSection />

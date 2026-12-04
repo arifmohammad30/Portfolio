@@ -195,6 +195,46 @@ h6,
   z-index: 101;
 }
 
+/* Dark Theme Navbar State (during Journey Story Section) */
+.glass-nav.dark-theme .nav-logo {
+  color: #ffffff;
+  text-shadow: none;
+}
+
+.glass-nav.dark-theme .nav-pill {
+  background: linear-gradient(135deg, rgba(30, 30, 32, 0.65), rgba(10, 10, 12, 0.75));
+  backdrop-filter: blur(35px);
+  -webkit-backdrop-filter: blur(35px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 0 20px rgba(255, 255, 255, 0.02);
+}
+
+.glass-nav.dark-theme .nav-links a {
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.glass-nav.dark-theme .nav-links a:hover,
+.glass-nav.dark-theme .nav-links a.active {
+  color: #ffffff;
+}
+
+.glass-nav.dark-theme .nav-icon {
+  background: linear-gradient(135deg, rgba(40, 40, 45, 0.6), rgba(15, 15, 20, 0.7));
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+.glass-nav.dark-theme .nav-icon:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
 /* ==========================================================================
    HERO SECTION
    ========================================================================== */
@@ -224,6 +264,119 @@ h6,
   will-change: transform;
   object-fit: cover;
   object-position: center 65%;
+}
+
+/* ==========================================================================
+   JOURNEY STORYTELLING SECTION (DESKTOP / LAPTOP >= 992PX ONLY)
+   ========================================================================== */
+
+.journey-section {
+  z-index: 6;
+  background-color: #050505;
+  overflow: hidden;
+}
+
+#journey-video-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  will-change: transform;
+}
+
+.layer2-shadow,
+.layer4-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+}
+
+.layer2-shadow {
+  background: radial-gradient(circle at 75% 50%, rgba(0, 0, 0, 0.52) 0%, transparent 62%);
+}
+
+.layer4-shadow {
+  background: radial-gradient(circle at 25% 50%, rgba(0, 0, 0, 0.52) 0%, transparent 62%);
+}
+
+.layer2-content,
+.layer3-content {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #ffffff;
+  opacity: 0;
+  z-index: 10;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.layer2-content {
+  right: 10%;
+  max-width: 750px;
+}
+
+.layer3-content {
+  left: 8%;
+  max-width: 540px;
+}
+
+.glass-panel {
+  background: rgba(20, 20, 25, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 2.2rem 2.8rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform-style: preserve-3d;
+  display: inline-block;
+  pointer-events: auto;
+  transition: transform 0.25s ease-out;
+  background-image: radial-gradient(circle at top left, rgba(255, 255, 255, 0.05), transparent 50%);
+}
+
+.l2-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0.8rem;
+}
+
+.l2-number {
+  font-family: 'Clash Display', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  letter-spacing: 2px;
+}
+
+.l2-line {
+  border: none;
+  height: 1px;
+  width: 40px;
+  background: rgba(255, 255, 255, 0.4);
+  margin: 0;
+}
+
+.glass-panel h2,
+.glass-panel h2 .c-word {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+  margin-bottom: 0.8rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.glass-panel p {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 1.05rem;
+  color: #ffffff;
+  opacity: 0.9;
+  line-height: 1.5;
 }
 
 .content {
