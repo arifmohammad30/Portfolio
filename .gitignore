@@ -16,11 +16,9 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Unused raw frame backups (380+ MB, not used by build)
+# Unused raw frame backups (not used by build)
 src/assets/images1/
-src/assets/images2/
 src/assets/images3/
-src/assets/images4/
 src/assets/images43/
 src/assets/images44/
 src/assets/New folder/
