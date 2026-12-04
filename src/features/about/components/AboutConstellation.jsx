@@ -233,9 +233,7 @@ const AboutConstellation = ({
           <p className="floating-desc">
             {activeCap.summary}
           </p>
-          {activeCap.relatedWork && (
-            <p className="floating-related">{activeCap.relatedWork}</p>
-          )}
+
           <a href="#projects" onClick={handleScrollToPortfolio} className="floating-link" style={{ color: activeCap.color }}>
             View Related Projects &rarr;
           </a>
@@ -286,7 +284,7 @@ const AboutConstellation = ({
           </ul>
 
           <div className="mobile-world-footer">
-            {mobileCap.relatedWork && <p className="mobile-world-related">{mobileCap.relatedWork}</p>}
+
             <a href="#projects" onClick={handleScrollToPortfolio} className="floating-link" style={{ color: mobileCap.color }}>
               View Related Projects &rarr;
             </a>

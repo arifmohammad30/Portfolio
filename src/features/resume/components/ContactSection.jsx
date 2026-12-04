@@ -64,8 +64,8 @@ const ContactSection = () => {
         </div>
 
         <footer className="simple-footer-bottom">
-          <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span>Vijayawada, India</span>
+          <span>© {new Date().getFullYear()} Mohammad Arif</span>
+          <span>India</span>
         </footer>
       </div>
     </section>
