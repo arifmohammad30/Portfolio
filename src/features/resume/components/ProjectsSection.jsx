@@ -9,10 +9,24 @@ const ProjectsSection = () => {
   const isMobile = useMediaQuery('(max-width: 768px)', false);
   const isTablet = useMediaQuery('(max-width: 1024px)', false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [expandedHeight, setExpandedHeight] = useState(null);
+  const gridRef = useRef(null);
   const refreshTimerRef = useRef(null);
 
   const initialVisibleCount = isMobile ? 2 : isTablet ? 2 : 3;
   const hasOverflow = resumeData.projects.length > initialVisibleCount;
+
+  useEffect(() => {
+    const updateHeight = () => {
+      if (gridRef.current && gridRef.current.scrollHeight > 0) {
+        setExpandedHeight(gridRef.current.scrollHeight);
+      }
+    };
+
+    updateHeight();
+    window.addEventListener('resize', updateHeight);
+    return () => window.removeEventListener('resize', updateHeight);
+  }, [isMobile, isTablet, isExpanded]);
 
   useEffect(() => {
     const rafId = requestAnimationFrame(() => {
@@ -21,7 +35,7 @@ const ProjectsSection = () => {
     if (refreshTimerRef.current) clearTimeout(refreshTimerRef.current);
     refreshTimerRef.current = setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 580);
+    }, 520);
 
     return () => {
       cancelAnimationFrame(rafId);
@@ -29,8 +43,16 @@ const ProjectsSection = () => {
     };
   }, [isExpanded]);
 
+  const shellStyle =
+    isExpanded && expandedHeight
+      ? { maxHeight: `${expandedHeight}px` }
+      : undefined;
+
   return (
-    <section className="simple-section simple-surface-white" id="projects">
+    <section
+      className="simple-section simple-surface-white projects-section"
+      id="projects"
+    >
       <div className="simple-container">
         <div className="simple-section-header">
           <div className="about-tag">
@@ -46,8 +68,9 @@ const ProjectsSection = () => {
 
         <div
           className={`projects-collapse-shell ${isExpanded || !hasOverflow ? 'expanded' : 'collapsed'}`}
+          style={shellStyle}
         >
-          <div className="simple-projects-grid" id="projects-grid">
+          <div className="simple-projects-grid" id="projects-grid" ref={gridRef}>
             {resumeData.projects.map((project, idx) => {
               const isVeiled = !isExpanded && idx >= initialVisibleCount;
               return (

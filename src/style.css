@@ -842,7 +842,7 @@ h6,
   width: 100%;
   background: #f7f4ed;
   color: #0f172a;
-  padding: 85px 4vw 25px 4vw;
+  padding: 82px 4vw 20px 4vw;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -856,18 +856,17 @@ h6,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   height: 100%;
-  max-height: 88vh;
 }
 
 .about-main-grid {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
-  gap: 36px;
+  gap: 28px;
   align-items: center;
   flex-grow: 1;
-  margin-top: 12px;
+  margin-top: 4px;
 }
 
 .about-header-col {
@@ -1675,8 +1674,8 @@ h6,
 .simple-section {
   position: relative;
   z-index: 5;
-  padding: 96px 4vw;
-  scroll-margin-top: 72px;
+  padding: 84px 4vw 56px 4vw;
+  scroll-margin-top: 0;
   border-top: 1px solid rgba(15, 23, 42, 0.06);
   color: #0f172a;
 }
@@ -1696,18 +1695,18 @@ h6,
 }
 
 .simple-section-header {
-  margin-bottom: 36px;
+  margin-bottom: 24px;
 }
 
 .simple-section-title {
   font-family: 'Clash Display', sans-serif;
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-size: clamp(1.75rem, 2.7vw, 2.35rem);
   font-weight: 700;
   line-height: 1.12;
   color: #0f172a;
   letter-spacing: -0.4px;
-  margin-top: 10px;
-  margin-bottom: 8px;
+  margin-top: 8px;
+  margin-bottom: 6px;
 }
 
 .simple-section-subtitle {
@@ -1813,20 +1812,28 @@ h6,
 }
 
 /* Projects */
+.projects-section {
+  padding: 82px 4vw 42px 4vw;
+}
+
+.projects-section .simple-section-header {
+  margin-bottom: 18px;
+}
+
 .projects-collapse-shell {
   position: relative;
 }
 
 .projects-collapse-shell.collapsed {
-  max-height: 585px;
+  max-height: clamp(410px, 54vh, 470px);
   overflow: hidden;
-  transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: max-height 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .projects-collapse-shell.expanded {
   max-height: 2600px;
   overflow: visible;
-  transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: max-height 0.52s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .projects-shadow-veil {
@@ -1834,7 +1841,7 @@ h6,
   left: -8px;
   right: -8px;
   bottom: 0;
-  height: 210px;
+  height: 155px;
   background: linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0) 0%,
@@ -1845,7 +1852,7 @@ h6,
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 10px;
+  padding-bottom: 8px;
   z-index: 6;
   pointer-events: none;
 }
@@ -1962,11 +1969,11 @@ h6,
 }
 
 .simple-project-content {
-  padding: 20px 22px 22px 22px;
+  padding: 15px 17px 16px 17px;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 12px;
+  gap: 8px;
 }
 
 .simple-project-head {
@@ -1977,18 +1984,18 @@ h6,
 
 .simple-project-desc {
   font-family: 'Satoshi', sans-serif;
-  font-size: 0.89rem;
-  line-height: 1.55;
+  font-size: 0.84rem;
+  line-height: 1.48;
   color: #475569;
   margin: 0;
 }
 
 .simple-project-bottom {
   margin-top: auto;
-  padding-top: 6px;
+  padding-top: 4px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .simple-project-links {
@@ -2029,7 +2036,7 @@ h6,
 
 /* Skills (Minimal Horizontal Scroll Rail) */
 .skills-section-minimal {
-  padding: 48px 4vw;
+  padding: 84px 4vw 44px 4vw;
 }
 
 .skills-section-minimal .simple-section-header {
@@ -2254,7 +2261,7 @@ h6,
 
 /* Contact & Footer */
 .simple-contact-section {
-  padding-bottom: 44px;
+  padding: 84px 4vw 36px 4vw;
 }
 
 .simple-surface-white .contact-minimal-box {
@@ -2266,28 +2273,28 @@ h6,
    ========================================================================== */
 
 .milestones-section {
-  padding: clamp(58px, 6.2vh, 72px) 4vw;
+  padding: 82px 4vw 28px 4vw;
 }
 
 .milestones-section .simple-section-header {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .milestones-section .simple-section-title {
-  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+  font-size: clamp(1.6rem, 2.35vw, 2.05rem);
   margin-top: 6px;
   margin-bottom: 4px;
 }
 
 .milestones-section .simple-section-subtitle {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .milestones-tabs {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .milestone-tab-btn {
@@ -2358,7 +2365,7 @@ h6,
 }
 
 .milestone-showcase-card {
-  padding: 20px 22px;
+  padding: 18px 20px;
   background: #ffffff;
 }
 
@@ -2586,7 +2593,7 @@ h6,
   background: #0f172a;
   border: 1px solid rgba(15, 23, 42, 0.08);
   aspect-ratio: 16 / 9;
-  max-height: clamp(220px, 36vh, 320px);
+  max-height: clamp(195px, 31vh, 275px);
   width: 100%;
 }
 
@@ -2681,7 +2688,7 @@ h6,
 .milestone-thumb-btn {
   position: relative;
   aspect-ratio: 16 / 9;
-  max-height: 54px;
+  max-height: 44px;
   width: 100%;
   padding: 0;
   border-radius: 9px;
@@ -2930,11 +2937,11 @@ h6,
 /* Responsive Breakpoints */
 @media (max-width: 1024px) {
   .simple-section {
-    padding: 72px 5vw;
+    padding: 78px 5vw 48px 5vw;
   }
 
   .milestones-section {
-    padding: 64px 5vw;
+    padding: 78px 5vw 40px 5vw;
   }
 
   .simple-projects-grid {
@@ -2943,7 +2950,7 @@ h6,
   }
 
   .projects-collapse-shell.collapsed {
-    max-height: 590px;
+    max-height: 500px;
   }
 
   .projects-collapse-shell.expanded {
@@ -2996,7 +3003,7 @@ h6,
 
 @media (max-width: 768px) {
   .simple-section {
-    padding: 52px 18px;
+    padding: 66px 18px 44px 18px;
     scroll-margin-top: 62px;
   }
 
