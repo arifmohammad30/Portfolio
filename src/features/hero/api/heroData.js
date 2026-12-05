@@ -4,7 +4,7 @@ export const heroData = {
   titleLine2: "Digital Products.",
   roles: [
     "AI/ML Engineer • Full-Stack Developer",
-    "Product Builder • Potrait Artist"
+    "Product Builder • Portrait Artist"
   ],
   buttons: [
     { label: "View Projects →", href: "#projects", type: "primary" },
@@ -22,7 +22,7 @@ export const heroData = {
     },
     {
       number: "02",
-      titleLines: ['Intelligent', 'Systems     &', 'Web', 'Applications.'],
+      titleLines: ['Intelligent', 'Systems &', 'Web', 'Applications.'],
       description: "Creating AI-powered solutions and scalable full-stack software."
     }
   ]

@@ -1,11 +1,40 @@
-import { useState, useRef, useEffect } from 'react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useState, useRef } from 'react';
 import { aboutData } from '../api/aboutData';
+import { scrollToTarget } from '../../../global/utils/scrollUtils';
 
 const shortTabNames = {
   ai: 'AI / ML',
   software: 'Software',
   quantum: 'Quantum'
+};
+
+const renderCapabilityIcon = (type) => {
+  switch (type) {
+    case 'brain':
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+          <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+          <path d="M12 5v13" />
+        </svg>
+      );
+    case 'code':
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      );
+    case 'atom':
+    default:
+      return (
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="1" />
+          <path d="M20.2 20.2c2.4-2.4 2.4-6.3 0-8.7L13 4.3a6.15 6.15 0 0 0-8.7 0c-2.4 2.4-2.4 6.3 0 8.7l7.2 7.2a6.15 6.15 0 0 0 8.7 0Z" />
+          <path d="M3.8 20.2c-2.4-2.4-2.4-6.3 0-8.7l7.2-7.2a6.15 6.15 0 0 1 8.7 0c2.4 2.4 2.4 6.3 0 8.7l-7.2 7.2a6.15 6.15 0 0 1-8.7 0Z" />
+        </svg>
+      );
+  }
 };
 
 const AboutConstellation = ({
@@ -16,14 +45,6 @@ const AboutConstellation = ({
   const stageRef = useRef(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [mobileActiveId, setMobileActiveId] = useState('software');
-
-  useEffect(() => {
-    const handleResize = () => {
-      ScrollTrigger.refresh();
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
 
   const handleMouseMove = (e) => {
     if (!stageRef.current) return;
@@ -37,44 +58,18 @@ const AboutConstellation = ({
     setMousePos({ x: 0, y: 0 });
   };
 
-  const renderCapabilityIcon = (type) => {
-    switch (type) {
-      case 'brain':
-        return (
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
-            <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
-            <path d="M12 5v13" />
-          </svg>
-        );
-      case 'code':
-        return (
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <polyline points="16 18 22 12 16 6" />
-            <polyline points="8 6 2 12 8 18" />
-          </svg>
-        );
-      case 'atom':
-      default:
-        return (
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="1" />
-            <path d="M20.2 20.2c2.4-2.4 2.4-6.3 0-8.7L13 4.3a6.15 6.15 0 0 0-8.7 0c-2.4 2.4-2.4 6.3 0 8.7l7.2 7.2a6.15 6.15 0 0 0 8.7 0Z" />
-            <path d="M3.8 20.2c-2.4-2.4-2.4-6.3 0-8.7l7.2-7.2a6.15 6.15 0 0 1 8.7 0c2.4 2.4 2.4 6.3 0 8.7l-7.2 7.2a6.15 6.15 0 0 1-8.7 0Z" />
-          </svg>
-        );
-    }
-  };
-
   const handleScrollToPortfolio = (e) => {
     e.preventDefault();
     const projectsElem = document.getElementById('projects');
     if (projectsElem) {
-      if (window.lenis) {
-        window.lenis.scrollTo(projectsElem);
-      } else {
-        projectsElem.scrollIntoView({ behavior: 'smooth' });
-      }
+      scrollToTarget(projectsElem, { immediate: false });
+    }
+  };
+
+  const handleCardKeyDown = (e, id) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onClickNode(id);
     }
   };
 
@@ -110,9 +105,6 @@ const AboutConstellation = ({
     }
   }
 
-  let activeCap = aboutData.capabilities[1] || aboutData.capabilities[0];
-  let minAbsAngle = 999;
-
   const cardTransforms = aboutData.capabilities.map((cap, i) => {
     const baseAngle = i * angleStep;
     let relAngle = (baseAngle - currentRotation) % 360;
@@ -121,16 +113,11 @@ const AboutConstellation = ({
     if (relAngle < -180) relAngle += 360;
 
     const absAngle = Math.abs(relAngle);
-    if (absAngle < minAbsAngle) {
-      minAbsAngle = absAngle;
-      activeCap = cap;
-    }
-
     const rad = (relAngle * Math.PI) / 180;
     const sinRad = Math.sin(rad);
     const cosRad = Math.cos(rad);
 
-    const scale = 0.60 + (cosRad + 1) * 0.18;
+    const scale = 0.6 + (cosRad + 1) * 0.18;
     const opacity = 0.35 + (cosRad + 1) * 0.325;
     const blurPx = Math.max(0, (1 - cosRad) * 0.75);
     const rotateY = relAngle * 0.38;
@@ -139,6 +126,7 @@ const AboutConstellation = ({
 
     return {
       cap,
+      absAngle,
       sinRad,
       cosRad,
       scale,
@@ -150,7 +138,12 @@ const AboutConstellation = ({
     };
   });
 
-  const isCompletelyFront = minAbsAngle < 5;
+  const closestCard = cardTransforms.reduce(
+    (best, curr) => (curr.absAngle < best.absAngle ? curr : best),
+    cardTransforms[0]
+  );
+  const activeCap = closestCard ? closestCard.cap : aboutData.capabilities[0];
+  const isCompletelyFront = closestCard ? closestCard.absAngle < 5 : false;
   const mobileCap =
     aboutData.capabilities.find((c) => c.id === mobileActiveId) ||
     aboutData.capabilities[1] ||
@@ -175,9 +168,18 @@ const AboutConstellation = ({
           }}
         >
           <div className="cards-3d-track">
-            <div className="orbit-track-ring">
+            <div className="orbit-track-ring" aria-hidden="true">
               <svg viewBox="0 0 680 220" className="orbit-svg-ellipse">
-                <ellipse cx="340" cy="110" rx="320" ry="95" fill="none" stroke="rgba(0, 0, 0, 0.16)" strokeWidth="1.5" strokeDasharray="5 5" />
+                <ellipse
+                  cx="340"
+                  cy="110"
+                  rx="320"
+                  ry="95"
+                  fill="none"
+                  stroke="rgba(0, 0, 0, 0.16)"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 5"
+                />
               </svg>
               <div className="orbit-node node-left" style={{ background: '#10b981' }}></div>
               <div className="orbit-node node-front active-arrow-node" style={{ color: activeCap.color }}>
@@ -189,8 +191,13 @@ const AboutConstellation = ({
             {cardTransforms.map(({ cap, sinRad, cosRad, scale, opacity, blurPx, rotateY, zIndex, isFront }) => (
               <div
                 key={cap.id}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isFront}
+                aria-label={`Focus ${cap.title}`}
                 className={`revolving-3d-card ${isFront ? 'active-front' : 'perspective-side'}`}
                 onClick={() => onClickNode(cap.id)}
+                onKeyDown={(e) => handleCardKeyDown(e, cap.id)}
                 style={{
                   transform: `translate3d(calc(var(--orbit-x, 225px) * ${sinRad}), 0px, calc(var(--orbit-z, 115px) * ${cosRad})) rotateY(${rotateY}deg) scale(${scale})`,
                   opacity,
@@ -209,9 +216,9 @@ const AboutConstellation = ({
                   </h4>
 
                   <ul className="card-bullet-points">
-                    {cap.details.map((detail, idx) => (
-                      <li key={idx}>
-                        <span className="bullet-marker-dot" style={{ background: cap.color }}></span>
+                    {cap.details.map((detail) => (
+                      <li key={detail}>
+                        <span className="bullet-marker-dot" style={{ background: cap.color }} aria-hidden="true"></span>
                         <span>{detail}</span>
                       </li>
                     ))}
@@ -230,9 +237,7 @@ const AboutConstellation = ({
             <span className="floating-num" style={{ color: activeCap.color }}>{activeCap.number}</span>
             <h4 className="floating-title" style={{ color: activeCap.color }}>{activeCap.title}</h4>
           </div>
-          <p className="floating-desc">
-            {activeCap.summary}
-          </p>
+          <p className="floating-desc">{activeCap.summary}</p>
 
           <a href="#projects" onClick={handleScrollToPortfolio} className="floating-link" style={{ color: activeCap.color }}>
             View Related Projects &rarr;
@@ -248,9 +253,11 @@ const AboutConstellation = ({
             return (
               <button
                 key={cap.id}
+                id={`tab-${cap.id}`}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                aria-controls={`panel-${cap.id}`}
                 onClick={() => setMobileActiveId(cap.id)}
                 className={`mobile-world-seg-btn ${isActive ? 'active' : ''}`}
                 style={{ '--tab-accent': cap.color }}
@@ -261,7 +268,13 @@ const AboutConstellation = ({
           })}
         </div>
 
-        <article className="mobile-world-single-card" style={{ '--card-theme': mobileCap.color }}>
+        <article
+          id={`panel-${mobileCap.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${mobileCap.id}`}
+          className="mobile-world-single-card"
+          style={{ '--card-theme': mobileCap.color }}
+        >
           <div className="mobile-world-card-top">
             <div className="card-icon-box" style={{ background: `${mobileCap.color}14`, color: mobileCap.color, marginBottom: 0 }}>
               {renderCapabilityIcon(mobileCap.iconType)}
@@ -275,16 +288,15 @@ const AboutConstellation = ({
           <p className="mobile-world-summary">{mobileCap.summary}</p>
 
           <ul className="mobile-world-bullets">
-            {mobileCap.details.map((detail, dIdx) => (
-              <li key={dIdx}>
-                <span className="bullet-marker-dot" style={{ background: mobileCap.color }}></span>
+            {mobileCap.details.map((detail) => (
+              <li key={detail}>
+                <span className="bullet-marker-dot" style={{ background: mobileCap.color }} aria-hidden="true"></span>
                 <span>{detail}</span>
               </li>
             ))}
           </ul>
 
           <div className="mobile-world-footer">
-
             <a href="#projects" onClick={handleScrollToPortfolio} className="floating-link" style={{ color: mobileCap.color }}>
               View Related Projects &rarr;
             </a>

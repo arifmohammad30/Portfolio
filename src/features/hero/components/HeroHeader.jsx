@@ -1,42 +1,50 @@
 import { heroData } from '../api/heroData';
+import { scrollToTarget } from '../../../global/utils/scrollUtils';
+
+const renderWords = (line) =>
+  line.split(/\s+/).filter(Boolean).map((word, idx, arr) => (
+    <span key={`${word}-${idx}`}>
+      <span className="c-word">{word}</span>
+      {idx < arr.length - 1 ? ' ' : ''}
+    </span>
+  ));
 
 const HeroHeader = () => {
   const handleButtonClick = (e, href) => {
     if (!href || !href.startsWith('#')) return;
-    const targetId = href.slice(1);
-    const target = document.getElementById(targetId);
+    const target = document.getElementById(href.slice(1));
     if (!target) return;
     e.preventDefault();
-    if (window.lenis) {
-      window.lenis.scrollTo(target, { immediate: false });
-    } else {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToTarget(target, { immediate: false });
   };
 
   return (
     <div className="content" id="hero-content">
       <div className="hero-text-wrapper">
-        <h3 className="super-title">{heroData.superTitle}</h3>
-        
+        <p className="super-title">{heroData.superTitle}</p>
+
         <div className="hero-title-container" style={{ position: 'relative' }}>
           <h1 className="hero-title-main" id="hero-title-main">
-            <span className="c-word">Building</span> <span className="c-word">Intelligent</span><br />
-            <span className="c-word">Digital</span> <span className="c-word">Products.</span>
+            {renderWords(heroData.titleLine1)}
+            <br />
+            {renderWords(heroData.titleLine2)}
           </h1>
-          <h1 className="hero-title-journey" id="hero-title-journey">
-            <span className="c-word">Unveiling</span> <span className="c-word">The</span> <span className="c-word">Journey.</span><br />
-            <span className="journey-sub c-word">Keep scrolling to explore</span>
-          </h1>
+          <p className="hero-title-journey" id="hero-title-journey" aria-hidden="true">
+            {renderWords(heroData.journey.title)}
+            <br />
+            <span className="journey-sub c-word">{heroData.journey.subtitle}</span>
+          </p>
         </div>
 
         <p className="subtitle-roles">
-          {heroData.roles[0]}<br />{heroData.roles[1]}
+          {heroData.roles[0]}
+          <br />
+          {heroData.roles[1]}
         </p>
         <div className="hero-buttons">
-          {heroData.buttons.map((btn, idx) => (
+          {heroData.buttons.map((btn) => (
             <a
-              key={idx}
+              key={btn.href}
               href={btn.href}
               onClick={(e) => handleButtonClick(e, btn.href)}
               className={`hero-btn ${btn.type}`}
@@ -46,7 +54,7 @@ const HeroHeader = () => {
           ))}
         </div>
       </div>
-      <div className="scroll-indicator">
+      <div className="scroll-indicator" aria-hidden="true">
         <span>Scroll</span>
         <div className="mouse"></div>
       </div>

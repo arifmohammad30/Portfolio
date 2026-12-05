@@ -89,6 +89,7 @@ h6,
   letter-spacing: 0.5px;
   flex: 1;
   color: #111111;
+  text-decoration: none;
   text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5);
   transition: all 0.3s ease;
   cursor: pointer;
@@ -569,20 +570,20 @@ h6,
   }
 
   .nav-logo {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
   }
 
   .nav-pill {
-    padding: 0.6rem 1.4rem;
+    padding: 0.56rem 1.25rem;
   }
 
   .nav-links {
-    gap: 1.15rem;
+    gap: 0.95rem;
   }
 
   .nav-links a {
-    font-size: 0.72rem;
-    letter-spacing: 1.2px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
   }
 
   .content {
@@ -989,6 +990,7 @@ h6,
   flex-shrink: 0;
 }
 
+.attr-info h3,
 .attr-info h4 {
   font-family: 'Clash Display', sans-serif;
   font-size: 0.72rem;
@@ -1932,26 +1934,138 @@ h6,
   color: #ffffff;
 }
 
-/* Skills */
-.simple-skills-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+/* Skills (Minimal Horizontal Scroll Rail) */
+.skills-section-minimal {
+  padding: 48px 4vw;
+}
+
+.skills-section-minimal .simple-section-header {
+  margin-bottom: 18px;
+}
+
+.skills-section-minimal .simple-section-title {
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.skills-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.skills-scroll-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.skills-arrow-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.skills-arrow-btn:hover:not(:disabled) {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.skills-arrow-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.skills-horizontal-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 2px 2px 4px 2px;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+}
+
+.skills-horizontal-track::-webkit-scrollbar {
+  display: none;
+}
+
+.skills-horizontal-track.dragging {
+  cursor: grabbing;
+  user-select: none;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
+.simple-skill-card {
+  flex: 0 0 305px;
+  scroll-snap-align: start;
+  padding: 15px 17px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.simple-skill-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
 }
 
 .simple-skill-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.simple-skill-head .simple-icon-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.simple-skill-index {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  letter-spacing: 1px;
 }
 
 .simple-skill-category {
   font-family: 'Clash Display', sans-serif;
-  font-size: 1.08rem;
+  font-size: 0.98rem;
   font-weight: 600;
   color: #0f172a;
   margin: 0;
+}
+
+.skills-section-minimal .simple-tags-row {
+  gap: 6px;
+}
+
+.skills-section-minimal .simple-chip {
+  padding: 4px 10px;
+  font-size: 0.74rem;
 }
 
 /* Education & Certifications */
@@ -2050,6 +2164,597 @@ h6,
   padding-bottom: 44px;
 }
 
+.simple-surface-white .contact-minimal-box {
+  background: #faf9f5;
+}
+
+/* ==========================================================================
+   MILESTONES & GLIMPSE GALLERY
+   ========================================================================== */
+
+.milestones-section {
+  padding: clamp(58px, 6.2vh, 72px) 4vw;
+}
+
+.milestones-section .simple-section-header {
+  margin-bottom: 16px;
+}
+
+.milestones-section .simple-section-title {
+  font-size: clamp(1.65rem, 2.5vw, 2.2rem);
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+.milestones-section .simple-section-subtitle {
+  font-size: 0.9rem;
+}
+
+.milestones-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.milestone-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+  color: #334155;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.milestone-tab-btn:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.16);
+}
+
+.milestone-tab-btn.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+
+.milestone-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+}
+
+.milestone-tab-num {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #d97706;
+  letter-spacing: 0.8px;
+}
+
+.milestone-tab-btn.active .milestone-tab-num {
+  color: #fbbf24;
+}
+
+.milestone-tab-date {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.milestone-tab-btn.active .milestone-tab-date {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.milestone-tab-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.22;
+  color: inherit;
+}
+
+.milestone-showcase-card {
+  padding: 20px 22px;
+  background: #ffffff;
+}
+
+.milestone-showcase-card:hover {
+  transform: none;
+}
+
+.milestone-showcase-grid {
+  display: grid;
+  grid-template-columns: 0.94fr 1.06fr;
+  gap: 22px;
+  align-items: stretch;
+  animation: milestonePanelIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes milestonePanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.milestone-story-col {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.milestone-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.milestone-category-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(217, 119, 6, 0.1);
+  color: #b45309;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.milestone-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f4f2ec;
+  color: #475569;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.milestone-title {
+  font-family: 'Clash Display', sans-serif;
+  font-size: clamp(1.22rem, 1.75vw, 1.52rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: #0f172a;
+  margin: 0;
+}
+
+.milestone-details-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.milestone-detail-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.milestone-detail-chip svg {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.milestone-collapsible-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.milestone-summary {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.52;
+  color: #475569;
+  margin: 0;
+}
+
+.milestone-highlights {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.milestone-highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: #334155;
+}
+
+.milestone-bullet-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d97706;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+
+.milestone-mobile-toggle {
+  display: none;
+}
+
+.milestone-story-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 23, 42, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.milestone-step-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.milestone-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 12px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #f7f4ed;
+  color: #0f172a;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.milestone-nav-btn:hover {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.26);
+}
+
+.milestone-step-counter {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #64748b;
+  min-width: 36px;
+  text-align: center;
+}
+
+.milestone-expand-text-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.milestone-expand-text-btn:hover {
+  background: #1e293b;
+  transform: translateY(-1px);
+}
+
+/* Right Photo Stage */
+.milestone-gallery-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.milestone-stage-frame {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  aspect-ratio: 16 / 9;
+  max-height: clamp(220px, 36vh, 320px);
+  width: 100%;
+}
+
+.milestone-stage-trigger {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: block;
+  cursor: zoom-in;
+  position: relative;
+}
+
+.milestone-stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: milestonePhotoIn 0.28s ease-out;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.milestone-stage-trigger:hover .milestone-stage-img {
+  transform: scale(1.025);
+}
+
+@keyframes milestonePhotoIn {
+  from {
+    opacity: 0.35;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.milestone-stage-expand {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  pointer-events: none;
+}
+
+.milestone-stage-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 16px 12px 16px;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.45) 60%, transparent 100%);
+  color: #ffffff;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.milestone-photo-count {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+  flex-shrink: 0;
+}
+
+.milestone-thumbs-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.milestone-thumb-btn {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: 54px;
+  width: 100%;
+  padding: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #e2e8f0;
+  cursor: pointer;
+  opacity: 0.68;
+  transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.milestone-thumb-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.milestone-thumb-btn.active {
+  opacity: 1;
+  border-color: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+.milestone-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Lightbox Modal */
+.milestone-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(10, 14, 23, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: lightboxFadeIn 0.2s ease-out;
+}
+
+@keyframes lightboxFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.milestone-lightbox-inner {
+  width: 100%;
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.milestone-lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #ffffff;
+}
+
+.milestone-lightbox-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.milestone-lightbox-event {
+  font-family: 'Clash Display', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.milestone-lightbox-counter {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.milestone-lightbox-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.milestone-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.milestone-lightbox-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  max-height: 72vh;
+}
+
+.milestone-lightbox-img {
+  max-width: 100%;
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.milestone-lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.milestone-lightbox-arrow:hover {
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.milestone-lightbox-arrow.prev {
+  left: 14px;
+}
+
+.milestone-lightbox-arrow.next {
+  right: 14px;
+}
+
+.milestone-lightbox-caption {
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.88);
+  text-align: center;
+  margin: 0;
+}
+
 .contact-minimal-box {
   background: #ffffff;
   border: 1px solid rgba(15, 23, 42, 0.08);
@@ -2135,13 +2840,34 @@ h6,
     padding: 72px 5vw;
   }
 
+  .milestones-section {
+    padding: 64px 5vw;
+  }
+
   .simple-projects-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
   }
 
+  .simple-skill-card {
+    flex: 0 0 285px;
+  }
+
   .simple-edu-grid {
     grid-template-columns: 1fr;
+  }
+
+  .milestones-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .milestone-showcase-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .milestone-stage-frame {
+    max-height: none;
   }
 }
 
@@ -2190,10 +2916,32 @@ h6,
     border-radius: 16px;
   }
 
-  .simple-projects-grid,
-  .simple-skills-grid {
+  .simple-projects-grid {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .skills-section-minimal {
+    padding: 36px 18px;
+  }
+
+  .skills-section-minimal .simple-section-header {
+    margin-bottom: 14px;
+  }
+
+  .skills-header-row {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .skills-horizontal-track {
+    gap: 12px;
+  }
+
+  .simple-skill-card {
+    flex: 0 0 78vw;
+    padding: 14px 15px;
   }
 
   .simple-project-content {
@@ -2221,6 +2969,90 @@ h6,
 
   .simple-edu-col {
     gap: 12px;
+  }
+
+  .milestones-section {
+    padding: 52px 18px;
+  }
+
+  .milestones-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .milestones-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .milestone-tab-btn {
+    flex: 0 0 auto;
+    min-width: 144px;
+    padding: 9px 12px;
+  }
+
+  .milestone-showcase-card {
+    padding: 15px;
+  }
+
+  .milestone-showcase-grid {
+    gap: 14px;
+  }
+
+  .milestone-gallery-col {
+    order: -1;
+    gap: 8px;
+  }
+
+  .milestone-stage-frame {
+    aspect-ratio: 16 / 10;
+    max-height: none;
+  }
+
+  .milestone-collapsible-copy:not(.expanded) .milestone-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .milestone-collapsible-copy:not(.expanded) .milestone-highlights {
+    display: none;
+  }
+
+  .milestone-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    background: #f7f4ed;
+    color: #0f172a;
+    font-family: 'Satoshi', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .milestone-thumbs-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .milestone-thumb-btn {
+    max-height: 48px;
+  }
+
+  .milestone-lightbox {
+    padding: 14px;
+  }
+
+  .milestone-lightbox-arrow {
+    width: 36px;
+    height: 36px;
   }
 
   .simple-certs-header {
@@ -2285,5 +3117,92 @@ h6,
   .contact-pill-btn {
     flex: 1 1 auto;
     justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY, ERROR FALLBACK & REDUCED MOTION
+   ========================================================================== */
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #f7f4ed;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #0f172a;
+  outline-offset: 3px;
+}
+
+.glass-nav.dark-theme a:focus-visible,
+.glass-nav.dark-theme button:focus-visible {
+  outline-color: #ffffff;
+}
+
+.error-fallback {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  text-align: center;
+  background: #f7f4ed;
+  color: #0f172a;
+}
+
+.error-reload-btn {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid #0f172a;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: 'Satoshi', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text-wrapper,
+  .scroll-indicator,
+  .mouse::before {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .revolving-3d-card,
+  .active-detail-card-panel,
+  .simple-card,
+  .simple-project-thumb img,
+  .hero-btn,
+  .nav-icon,
+  .contact-pill-btn,
+  .milestone-tab-btn,
+  .milestone-stage-img,
+  .milestone-thumb-btn,
+  .milestone-showcase-grid,
+  .milestone-lightbox {
+    transition: none !important;
+    animation: none !important;
   }
 }

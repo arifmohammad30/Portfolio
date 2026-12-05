@@ -1,17 +1,20 @@
 import GlassCard from '../../../global/components/GlassCard';
+import { heroData } from '../../hero/api/heroData';
 
 const JourneyContent = () => {
+  const [layer1, layer2] = heroData.layers;
+
   return (
     <>
       <div className="layer2-content" id="layer2-content">
-        <GlassCard number="01" titleLines={['Where', 'Ideas', 'Take', 'Shape.']}>
-          <p>Turning imagination into portraits that inspire.</p>
+        <GlassCard number={layer1.number} titleLines={layer1.titleLines}>
+          <p>{layer1.description}</p>
         </GlassCard>
       </div>
 
       <div className="layer3-content" id="layer4-content">
-        <GlassCard number="02" titleLines={['Intelligent', 'Systems &', 'Web', 'Applications.']}>
-          <p>Creating AI-powered solutions and scalable full-stack software.</p>
+        <GlassCard number={layer2.number} titleLines={layer2.titleLines}>
+          <p>{layer2.description}</p>
         </GlassCard>
       </div>
     </>

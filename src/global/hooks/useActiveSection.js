@@ -1,26 +1,29 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { scrollToTarget } from '../utils/scrollUtils';
 
 export const useActiveSection = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const jumpTimerRef = useRef(null);
 
   useEffect(() => {
     const sections = document.querySelectorAll('section[id]');
 
-    const observerOptions = {
-      root: null,
-      rootMargin: '-40% 0px -60% 0px',
-      threshold: 0
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    }, observerOptions);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        root: null,
+        rootMargin: '-40% 0px -60% 0px',
+        threshold: 0
+      }
+    );
 
     sections.forEach((section) => observer.observe(section));
 
@@ -51,23 +54,24 @@ export const useActiveSection = () => {
     window.addEventListener('resize', handleResize);
 
     return () => {
-      sections.forEach((section) => observer.unobserve(section));
+      observer.disconnect();
       window.removeEventListener('scroll', handleScrollBottom);
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('resize', handleResize);
+      if (jumpTimerRef.current) {
+        clearTimeout(jumpTimerRef.current);
+      }
     };
   }, []);
 
   const jumpInstantly = (targetPos) => {
-    if (window.lenis) {
-      window.lenis.scrollTo(targetPos, { immediate: true });
-    } else if (typeof targetPos === 'number') {
-      window.scrollTo({ top: targetPos, behavior: 'instant' });
-    } else {
-      targetPos.scrollIntoView({ behavior: 'instant' });
+    scrollToTarget(targetPos, { immediate: true });
+
+    if (jumpTimerRef.current) {
+      clearTimeout(jumpTimerRef.current);
     }
 
-    setTimeout(() => {
+    jumpTimerRef.current = setTimeout(() => {
       ScrollTrigger.update();
       ScrollTrigger.getAll().forEach((t) => {
         const tween = t.getTween();

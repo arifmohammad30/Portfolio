@@ -1,79 +1,111 @@
 import { useActiveSection } from '../hooks/useActiveSection';
+import { GithubIcon, LinkedinIcon } from './SocialIcons';
+
+const NAV_ITEMS = [
+  { id: 'home', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'education', label: 'Education' },
+  { id: 'milestones', label: 'Milestones' },
+  { id: 'contact', label: 'Contact' }
+];
+
+const SOCIAL_LINKS = [
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/arifmohammad30/',
+    Icon: LinkedinIcon
+  },
+  {
+    name: 'GitHub',
+    href: 'https://github.com/arifmohammad30',
+    Icon: GithubIcon
+  }
+];
 
 const Navbar = () => {
   const { isMenuOpen, setIsMenuOpen, activeSection, handleNavClick } = useActiveSection();
 
   return (
     <>
-      <div 
-        className={`nav-backdrop ${isMenuOpen ? 'active' : ''}`} 
-        onClick={() => setIsMenuOpen(false)} 
+      <div
+        className={`nav-backdrop ${isMenuOpen ? 'active' : ''}`}
+        onClick={() => setIsMenuOpen(false)}
         aria-hidden="true"
       />
-      <nav className="glass-nav" id="glass-nav">
-        <div className="nav-logo" onClick={(e) => handleNavClick(e, 'home')} style={{ cursor: 'pointer' }}>Mohammad Arif</div>
-        
+      <nav className="glass-nav" id="glass-nav" aria-label="Primary navigation">
+        <a
+          href="#home"
+          className="nav-logo"
+          onClick={(e) => handleNavClick(e, 'home')}
+        >
+          Mohammad Arif
+        </a>
+
         <div className="nav-actions-mobile">
           <button
+            type="button"
             className={`burger-menu ${isMenuOpen ? 'active' : ''}`}
             id="burger-menu"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            onClick={() => setIsMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
             aria-expanded={isMenuOpen}
+            aria-controls="nav-pill-menu"
           >
-            <span></span>
-            <span></span>
-            <span></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
           </button>
         </div>
 
-        <div className={`nav-pill ${isMenuOpen ? 'active' : ''}`}>
+        <div id="nav-pill-menu" className={`nav-pill ${isMenuOpen ? 'active' : ''}`}>
           <ul className={`nav-links ${isMenuOpen ? 'active' : ''}`} id="nav-links">
-            <li><a href="#home" onClick={(e) => handleNavClick(e, 'home')} className={activeSection === 'home' ? 'active' : ''}>Home</a></li>
-            <li><a href="#about" onClick={(e) => handleNavClick(e, 'about')} className={activeSection === 'about' ? 'active' : ''}>About</a></li>
-            <li><a href="#projects" onClick={(e) => handleNavClick(e, 'projects')} className={activeSection === 'projects' ? 'active' : ''}>Projects</a></li>
-            <li><a href="#skills" onClick={(e) => handleNavClick(e, 'skills')} className={activeSection === 'skills' ? 'active' : ''}>Skills</a></li>
-            <li><a href="#education" onClick={(e) => handleNavClick(e, 'education')} className={activeSection === 'education' ? 'active' : ''}>Education</a></li>
-            <li><a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className={activeSection === 'contact' ? 'active' : ''}>Contact</a></li>
+            {NAV_ITEMS.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  onClick={(e) => handleNavClick(e, id)}
+                  className={activeSection === id ? 'active' : ''}
+                  aria-current={activeSection === id ? 'page' : undefined}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
 
           <div className="nav-mobile-socials">
-            <a href="https://www.linkedin.com/in/arifmohammad30/" target="_blank" rel="noreferrer" className="nav-icon" title="LinkedIn">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-            </a>
-            <a href="https://github.com/arifmohammad30" target="_blank" rel="noreferrer" className="nav-icon" title="GitHub">
-              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path
-                  d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-                </path>
-              </svg>
-            </a>
+            {SOCIAL_LINKS.map(({ name, href, Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav-icon"
+                title={name}
+                aria-label={`${name} profile`}
+              >
+                <Icon size={18} />
+              </a>
+            ))}
           </div>
         </div>
 
         <div className="nav-socials">
-          <a href="https://www.linkedin.com/in/arifmohammad30/" target="_blank" rel="noreferrer" className="nav-icon" title="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-              <rect x="2" y="9" width="4" height="12"></rect>
-              <circle cx="4" cy="4" r="2"></circle>
-            </svg>
-          </a>
-          <a href="https://github.com/arifmohammad30" target="_blank" rel="noreferrer" className="nav-icon" title="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path
-                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
-              </path>
-            </svg>
-          </a>
+          {SOCIAL_LINKS.map(({ name, href, Icon }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-icon"
+              title={name}
+              aria-label={`${name} profile`}
+            >
+              <Icon size={20} />
+            </a>
+          ))}
         </div>
       </nav>
     </>

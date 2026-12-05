@@ -1,35 +1,33 @@
+import { memo } from 'react';
 import { aboutData } from '../api/aboutData';
 import { GraduationCap, Trophy, Layers, Palette } from 'lucide-react';
 
-const AboutMetrics = () => {
-  const renderMetricIcon = (type) => {
-    switch (type) {
-      case 'graduation':
-        return <GraduationCap size={20} />;
-      case 'trophy':
-        return <Trophy size={20} />;
-      case 'layers':
-        return <Layers size={20} />;
-      case 'palette':
-      default:
-        return <Palette size={20} />;
-    }
-  };
+const renderMetricIcon = (type) => {
+  switch (type) {
+    case 'graduation':
+      return <GraduationCap size={20} aria-hidden="true" />;
+    case 'trophy':
+      return <Trophy size={20} aria-hidden="true" />;
+    case 'layers':
+      return <Layers size={20} aria-hidden="true" />;
+    case 'palette':
+    default:
+      return <Palette size={20} aria-hidden="true" />;
+  }
+};
 
-  const getMetricColor = (index) => {
-    switch (index) {
-      case 0: return { iconColor: '#3b82f6', bg: 'rgba(59, 130, 246, 0.08)' };
-      case 1: return { iconColor: '#10b981', bg: 'rgba(16, 185, 129, 0.08)' };
-      case 2: return { iconColor: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.08)' };
-      case 3: return { iconColor: '#f97316', bg: 'rgba(249, 115, 22, 0.08)' };
-      default: return { iconColor: '#3b82f6', bg: 'rgba(59, 130, 246, 0.08)' };
-    }
-  };
+const METRIC_THEMES = [
+  { iconColor: '#3b82f6', bg: 'rgba(59, 130, 246, 0.08)' },
+  { iconColor: '#10b981', bg: 'rgba(16, 185, 129, 0.08)' },
+  { iconColor: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.08)' },
+  { iconColor: '#f97316', bg: 'rgba(249, 115, 22, 0.08)' }
+];
 
+const AboutMetrics = memo(() => {
   return (
     <div className="about-metrics-bar">
       {aboutData.metrics.map((metric, idx) => {
-        const theme = getMetricColor(idx);
+        const theme = METRIC_THEMES[idx % METRIC_THEMES.length];
 
         return (
           <div key={metric.id || idx} className="metric-item">
@@ -45,6 +43,8 @@ const AboutMetrics = () => {
       })}
     </div>
   );
-};
+});
+
+AboutMetrics.displayName = 'AboutMetrics';
 
 export default AboutMetrics;
