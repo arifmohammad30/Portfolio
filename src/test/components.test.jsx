@@ -62,31 +62,24 @@ describe('AboutConstellation', () => {
 });
 
 describe('ProjectsSection', () => {
-  it('collapses to 4 projects on mobile and expands when toggled', () => {
-    const originalMatchMedia = window.matchMedia;
-    window.matchMedia = (query) => ({
-      matches: query === '(max-width: 768px)',
-      media: query,
-      onchange: null,
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      addListener: () => {},
-      removeListener: () => {},
-      dispatchEvent: () => false
+  it('veils overflow projects behind shadow curtain and reveals all when opened', () => {
+    render(<ProjectsSection />);
+
+    // Desktop defaults to 3 non-veiled cards in the first row
+    expect(screen.getAllByRole('article')).toHaveLength(3);
+
+    const toggleBtn = screen.getByRole('button', {
+      name: new RegExp(`view all projects \\(${resumeData.projects.length}\\)`, 'i')
     });
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'false');
 
-    try {
-      render(<ProjectsSection />);
-      expect(screen.getAllByRole('article')).toHaveLength(4);
+    fireEvent.click(toggleBtn);
+    expect(screen.getAllByRole('article')).toHaveLength(resumeData.projects.length);
 
-      const toggleBtn = screen.getByRole('button', {
-        name: new RegExp(`view all projects \\(${resumeData.projects.length}\\)`, 'i')
-      });
-      fireEvent.click(toggleBtn);
-      expect(screen.getAllByRole('article')).toHaveLength(resumeData.projects.length);
-    } finally {
-      window.matchMedia = originalMatchMedia;
-    }
+    const collapseBtn = screen.getByRole('button', { name: /show fewer projects/i });
+    expect(collapseBtn).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(collapseBtn);
+    expect(screen.getAllByRole('article')).toHaveLength(3);
   });
 });
 
