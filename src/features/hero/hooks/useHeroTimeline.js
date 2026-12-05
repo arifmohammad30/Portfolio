@@ -63,8 +63,8 @@ export const useHeroTimeline = (containerRef, canvasRef) => {
           let focalY = 0.5;
 
           if (canvasRatio < 0.9) {
-            focalX = 0.67;
-            focalY = 0.38;
+            focalX = 0.69;
+            focalY = 0.44;
           } else if (canvasRatio < 1.3) {
             focalX = 0.58;
             focalY = 0.45;
@@ -116,6 +116,11 @@ export const useHeroTimeline = (containerRef, canvasRef) => {
           scale: 1,
           autoAlpha: 1
         });
+        gsap.set('.super-title, .hero-top-group, .hero-bottom-group', {
+          opacity: 1,
+          y: 0,
+          filter: 'blur(0px)'
+        });
 
         gsap.set('#hero-title-main .c-word', {
           opacity: 1,
@@ -149,7 +154,7 @@ export const useHeroTimeline = (containerRef, canvasRef) => {
         }
 
         tl.to(
-          '.super-title, .subtitle-roles',
+          '.super-title',
           {
             opacity: 0,
             y: -20,
@@ -191,15 +196,37 @@ export const useHeroTimeline = (containerRef, canvasRef) => {
         );
 
         tl.to(
+          '.hero-top-group',
+          {
+            opacity: 0,
+            y: -40,
+            filter: 'blur(10px)',
+            ease: 'power2.in',
+            duration: 10
+          },
+          S1_START + 38
+        );
+
+        tl.to(
+          '.hero-bottom-group',
+          {
+            opacity: 0,
+            y: 20,
+            filter: 'blur(8px)',
+            ease: 'power2.in',
+            duration: 10
+          },
+          S1_START + 48
+        );
+
+        tl.to(
           '#hero-content',
           {
             autoAlpha: 0,
-            y: -60,
-            filter: 'blur(12px)',
-            ease: 'power2.in',
-            duration: 12
+            ease: 'none',
+            duration: 2
           },
-          S1_START + 45
+          S1_START + 58
         );
       };
 

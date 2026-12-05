@@ -757,56 +757,93 @@ h6,
     max-width: 100%;
     height: 100svh;
     min-height: 580px;
-    padding: 76px 20px 28px 20px;
+    padding: 84px 20px 28px 20px;
     text-align: left;
     z-index: 2;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
+    justify-content: space-between;
+    align-items: stretch;
     pointer-events: none;
   }
 
   .hero-text-wrapper {
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+  }
+
+  .hero-top-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .hero-bottom-group {
+    display: flex;
+    flex-direction: column;
     align-items: flex-start;
     width: 100%;
     max-width: 360px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(247, 244, 237, 0.56));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
   }
 
   .super-title {
     font-size: 0.76rem;
-    letter-spacing: 2px;
+    letter-spacing: 2.2px;
     color: #111111;
-    margin-bottom: 6px;
+    margin-bottom: 0;
     text-transform: uppercase;
   }
 
   .content h1,
   .hero-title-main,
   .hero-title-journey {
-    font-size: clamp(1.95rem, 7.6vw, 2.8rem);
-    letter-spacing: -0.6px;
-    line-height: 1.08;
-    margin-bottom: 10px;
+    font-size: clamp(2.2rem, 9vw, 3rem);
+    letter-spacing: -0.7px;
+    line-height: 1.04;
+    margin-bottom: 0;
     width: 100%;
     color: #111111;
-    text-shadow: 0 2px 14px rgba(255, 255, 255, 0.7);
+    text-shadow: 0 2px 16px rgba(255, 255, 255, 0.85);
+  }
+
+  #hero-title-main br,
+  #hero-title-journey br {
+    display: none;
+  }
+
+  #hero-title-main > span,
+  #hero-title-journey > span:not(.journey-sub) {
+    display: block;
   }
 
   .journey-sub {
-    font-size: clamp(1.2rem, 4.6vw, 1.85rem);
-    margin-top: 0.25rem;
+    font-size: clamp(1.15rem, 4.4vw, 1.65rem);
+    margin-top: 0.45rem;
+    line-height: 1.15;
   }
 
   .subtitle-roles {
-    font-size: 0.88rem;
-    color: #222222;
-    line-height: 1.48;
-    max-width: 330px;
-    margin-bottom: 16px;
-    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    color: #1e293b;
+    line-height: 1.45;
+    max-width: 100%;
+    margin-bottom: 12px;
+    text-shadow: none;
   }
 
   .hero-buttons {
@@ -820,10 +857,15 @@ h6,
   }
 
   .hero-btn {
-    padding: 0.72rem 1.25rem;
+    flex: 1 1 auto;
+    padding: 0.7rem 1.1rem;
     font-size: 0.84rem;
-    min-height: 44px;
+    min-height: 42px;
     border-radius: 999px;
+  }
+
+  .hero-btn.secondary {
+    background: rgba(255, 255, 255, 0.78);
   }
 
   .scroll-indicator {
