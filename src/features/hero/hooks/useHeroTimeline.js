@@ -153,81 +153,139 @@ export const useHeroTimeline = (containerRef, canvasRef) => {
           );
         }
 
-        tl.to(
-          '.super-title',
-          {
-            opacity: 0,
-            y: -20,
-            filter: 'blur(8px)',
-            ease: 'power2.in',
-            duration: 15
-          },
-          S1_START + 8
-        );
+        if (!isCompact) {
+          // Desktop/Laptop: fade all initial text & bottom elements before journey title appears
+          tl.to(
+            '.super-title, .hero-bottom-group',
+            {
+              opacity: 0,
+              y: -20,
+              filter: 'blur(8px)',
+              ease: 'power2.in',
+              duration: 10
+            },
+            S1_START + 6
+          );
 
-        tl.to(
-          '#hero-title-main .c-word',
-          {
-            opacity: 0,
-            rotationX: 90,
-            y: -30,
-            z: -40,
-            filter: 'blur(10px)',
-            stagger: 0.15,
-            ease: 'power2.inOut',
-            duration: 12
-          },
-          S1_START + 10
-        );
+          tl.to(
+            '#hero-title-main .c-word',
+            {
+              opacity: 0,
+              rotationX: 90,
+              y: -30,
+              z: -40,
+              filter: 'blur(10px)',
+              stagger: 0.12,
+              ease: 'power2.inOut',
+              duration: 10
+            },
+            S1_START + 8
+          );
 
-        tl.to(
-          '#hero-title-journey .c-word',
-          {
-            opacity: 1,
-            rotationX: 0,
-            y: 0,
-            z: 0,
-            filter: 'blur(0px)',
-            stagger: 0.2,
-            ease: 'back.out(1.4)',
-            duration: 14
-          },
-          S1_START + 16
-        );
+          tl.to(
+            '#hero-title-journey .c-word',
+            {
+              opacity: 1,
+              rotationX: 0,
+              y: 0,
+              z: 0,
+              filter: 'blur(0px)',
+              stagger: 0.2,
+              ease: 'back.out(1.4)',
+              duration: 14
+            },
+            S1_START + 18
+          );
 
-        tl.to(
-          '.hero-top-group',
-          {
-            opacity: 0,
-            y: -40,
-            filter: 'blur(10px)',
-            ease: 'power2.in',
-            duration: 10
-          },
-          S1_START + 38
-        );
+          tl.to(
+            '#hero-content',
+            {
+              autoAlpha: 0,
+              y: -60,
+              filter: 'blur(12px)',
+              ease: 'power2.in',
+              duration: 12
+            },
+            S1_START + 45
+          );
+        } else {
+          // Mobile: keep bottom group visible until after top text fades
+          tl.to(
+            '.super-title',
+            {
+              opacity: 0,
+              y: -20,
+              filter: 'blur(8px)',
+              ease: 'power2.in',
+              duration: 15
+            },
+            S1_START + 8
+          );
 
-        tl.to(
-          '.hero-bottom-group',
-          {
-            opacity: 0,
-            y: 20,
-            filter: 'blur(8px)',
-            ease: 'power2.in',
-            duration: 10
-          },
-          S1_START + 48
-        );
+          tl.to(
+            '#hero-title-main .c-word',
+            {
+              opacity: 0,
+              rotationX: 90,
+              y: -30,
+              z: -40,
+              filter: 'blur(10px)',
+              stagger: 0.15,
+              ease: 'power2.inOut',
+              duration: 12
+            },
+            S1_START + 10
+          );
 
-        tl.to(
-          '#hero-content',
-          {
-            autoAlpha: 0,
-            ease: 'none',
-            duration: 2
-          },
-          S1_START + 58
-        );
+          tl.to(
+            '#hero-title-journey .c-word',
+            {
+              opacity: 1,
+              rotationX: 0,
+              y: 0,
+              z: 0,
+              filter: 'blur(0px)',
+              stagger: 0.2,
+              ease: 'back.out(1.4)',
+              duration: 14
+            },
+            S1_START + 16
+          );
+
+          tl.to(
+            '.hero-top-group',
+            {
+              opacity: 0,
+              y: -40,
+              filter: 'blur(10px)',
+              ease: 'power2.in',
+              duration: 10
+            },
+            S1_START + 38
+          );
+
+          tl.to(
+            '.hero-bottom-group',
+            {
+              opacity: 0,
+              y: 20,
+              filter: 'blur(8px)',
+              ease: 'power2.in',
+              duration: 10
+            },
+            S1_START + 48
+          );
+
+          tl.to(
+            '#hero-content',
+            {
+              autoAlpha: 0,
+              ease: 'none',
+              duration: 2
+            },
+            S1_START + 58
+          );
+        }
       };
 
       mm.add('(min-width: 992px)', () => buildTimeline(false));
