@@ -1,5 +1,6 @@
 import { useActiveSection } from '../hooks/useActiveSection';
-import { GithubIcon, LinkedinIcon } from './SocialIcons';
+import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
+import { INSTAGRAM_URL } from '../../features/art/data/artData';
 
 const NAV_ITEMS = [
   { id: 'home', label: 'Home' },
@@ -8,6 +9,7 @@ const NAV_ITEMS = [
   { id: 'skills', label: 'Skills' },
   { id: 'education', label: 'Education' },
   { id: 'milestones', label: 'Milestones' },
+  { id: 'art-gallery', label: 'Art' },
   { id: 'contact', label: 'Contact' }
 ];
 
@@ -21,6 +23,11 @@ const SOCIAL_LINKS = [
     name: 'GitHub',
     href: 'https://github.com/arifmohammad30',
     Icon: GithubIcon
+  },
+  {
+    name: 'Instagram',
+    href: INSTAGRAM_URL,
+    Icon: InstagramIcon
   }
 ];
 

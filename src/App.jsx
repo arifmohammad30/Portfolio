@@ -11,6 +11,7 @@ import ProjectsSection from './features/resume/components/ProjectsSection';
 import SkillsSection from './features/resume/components/SkillsSection';
 import EducationSection from './features/resume/components/EducationSection';
 import MilestonesSection from './features/milestones/components/MilestonesSection';
+import ArtGallerySection from './features/art/components/ArtGallerySection';
 import ContactSection from './features/resume/components/ContactSection';
 import { useLenisScroll } from './global/hooks/useLenisScroll';
 import { useMediaQuery } from './global/hooks/useMediaQuery';
@@ -116,6 +117,7 @@ function App() {
           <SkillsSection />
           <EducationSection />
           <MilestonesSection />
+          <ArtGallerySection />
           <ContactSection />
         </main>
       </div>

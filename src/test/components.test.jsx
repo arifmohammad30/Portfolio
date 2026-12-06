@@ -5,6 +5,7 @@ import AboutConstellation from '../features/about/components/AboutConstellation'
 import ProjectsSection from '../features/resume/components/ProjectsSection';
 import SkillsSection from '../features/resume/components/SkillsSection';
 import MilestonesSection from '../features/milestones/components/MilestonesSection';
+import ArtGallerySection from '../features/art/components/ArtGallerySection';
 import ErrorBoundary from '../global/components/ErrorBoundary';
 import { resumeData } from '../features/resume/data/resumeData';
 
@@ -42,6 +43,7 @@ describe('HeroHeader', () => {
     const headings = screen.getAllByRole('heading', { level: 1 });
     expect(headings).toHaveLength(1);
     expect(screen.getByText(/Portrait Artist/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /art gallery/i })).toHaveAttribute('href', '#art-gallery');
   });
 });
 
@@ -154,5 +156,27 @@ describe('SkillsSection', () => {
     resumeData.skillGroups.forEach((group) => {
       expect(screen.getByRole('heading', { level: 3, name: group.category })).toBeInTheDocument();
     });
+  });
+});
+
+describe('ArtGallerySection', () => {
+  it('renders Instagram handle, switches to full grid, and opens/closes lightbox', () => {
+    render(<ArtGallerySection />);
+
+    expect(screen.getByRole('link', { name: /@art_by_arif30/i })).toHaveAttribute(
+      'href',
+      expect.stringContaining('instagram.com/art_by_arif30')
+    );
+
+    const modeBtn = screen.getByRole('button', { name: /all \(21\)/i });
+    fireEvent.click(modeBtn);
+    expect(screen.getByRole('button', { name: /exhibition/i })).toBeInTheDocument();
+
+    const firstArt = screen.getByRole('button', { name: /view portrait study i in full size/i });
+    fireEvent.click(firstArt);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

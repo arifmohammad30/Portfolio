@@ -4,6 +4,7 @@ export const resumeData = {
     email: "arifmohammad3010@gmail.com",
     linkedin: "https://linkedin.com/in/arifmohammad30",
     github: "https://github.com/arifmohammad30",
+    instagram: "https://www.instagram.com/art_by_arif30?cnvx=OWxucnM1dzlycWRn",
     summary:
       "Computer Science undergraduate specializing in AI & ML with hands-on experience in React.js, REST APIs, real-time dashboards, and full-stack intelligent systems."
   },

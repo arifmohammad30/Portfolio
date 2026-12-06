@@ -4,6 +4,7 @@ import { heroData } from '../features/hero/api/heroData';
 import { aboutData } from '../features/about/api/aboutData';
 import { resumeData } from '../features/resume/data/resumeData';
 import { milestonesData } from '../features/milestones/data/milestonesData';
+import { artGalleryData, INSTAGRAM_URL } from '../features/art/data/artData';
 
 describe('Portfolio data integrity', () => {
   it('has valid hero data without spelling typos', () => {
@@ -61,6 +62,22 @@ describe('Portfolio data integrity', () => {
         const fullPhotoPath = path.resolve(process.cwd(), 'public', relPhotoPath);
         expect(fs.existsSync(fullPhotoPath)).toBe(true);
       });
+    });
+  });
+
+  it('has valid art gallery entries and every artwork exists in public/', () => {
+    expect(artGalleryData).toHaveLength(21);
+    expect(INSTAGRAM_URL).toContain('instagram.com/art_by_arif30');
+
+    const ids = new Set();
+    artGalleryData.forEach((art) => {
+      expect(ids.has(art.id)).toBe(false);
+      ids.add(art.id);
+      expect(art.title).toBeTruthy();
+
+      const relPath = art.src.replace(/^\//, '');
+      const fullPath = path.resolve(process.cwd(), 'public', relPath);
+      expect(fs.existsSync(fullPath)).toBe(true);
     });
   });
 });

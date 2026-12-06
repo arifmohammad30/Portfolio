@@ -8,6 +8,7 @@ export const heroData = {
   ],
   buttons: [
     { label: "View Projects →", href: "#projects", type: "primary" },
+    { label: "Art Gallery", href: "#art-gallery", type: "secondary" },
     { label: "Contact Me", href: "#contact", type: "secondary" }
   ],
   journey: {
