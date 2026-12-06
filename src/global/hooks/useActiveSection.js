@@ -90,7 +90,11 @@ export const useActiveSection = () => {
         const st = ScrollTrigger.getAll().find(
           (t) => t.trigger === section || (t.trigger && t.trigger.id === targetId)
         );
-        const targetPos = st && st.pin ? st.start : section;
+        let targetPos = st && st.pin ? st.start : section;
+        if (targetId === 'milestones' && window.innerWidth >= 992) {
+          const rect = section.getBoundingClientRect();
+          targetPos = Math.max(0, window.scrollY + rect.bottom - window.innerHeight);
+        }
         jumpInstantly(targetPos);
       }
     }
